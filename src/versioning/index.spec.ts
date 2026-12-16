@@ -1,8 +1,13 @@
 import { describe, expect, it } from "vitest";
 
-import { MinecraftVersion } from "@/data/types";
+import { MinecraftVersion, RecipeType } from "@/data/types";
 
-import { compareMinecraftVersions, getJavaPackMetadata, isVersionAtLeast } from ".";
+import {
+  compareMinecraftVersions,
+  getJavaPackMetadata,
+  isVersionAtLeast,
+  supportsRecipeCategory,
+} from ".";
 
 describe("compareMinecraftVersions", () => {
   it("compares versions with different lengths", () => {
@@ -41,6 +46,15 @@ describe("isVersionAtLeast", () => {
   it("returns expected values across versions", () => {
     expect(isVersionAtLeast(MinecraftVersion.V12111, MinecraftVersion.V1212)).toBe(true);
     expect(isVersionAtLeast(MinecraftVersion.V120, MinecraftVersion.V121)).toBe(false);
+  });
+});
+
+// the advanced options panel uses this to hide category for recipe types without one
+describe("supportsRecipeCategory", () => {
+  it("does not support recipe categories before 1.19 or on unsupported types", () => {
+    expect(supportsRecipeCategory(MinecraftVersion.V118, RecipeType.Crafting)).toBe(false);
+    expect(supportsRecipeCategory(MinecraftVersion.V119, RecipeType.Stonecutter)).toBe(false);
+    expect(supportsRecipeCategory(MinecraftVersion.Bedrock, RecipeType.Crafting)).toBe(false);
   });
 });
 

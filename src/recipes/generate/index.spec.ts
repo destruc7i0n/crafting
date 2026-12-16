@@ -1,6 +1,6 @@
 import { MinecraftVersion, RecipeType } from "@/data/types";
 import { recipeStateDefaults } from "@/stores/recipe/types";
-import { makeRecipe } from "@/test/recipe-fixtures";
+import { itemSlot, makeRecipe } from "@/test/recipe-fixtures";
 
 import { generate } from "./index";
 
@@ -307,4 +307,90 @@ describe("bedrock crafting recipe loading", () => {
       });
     },
   );
+});
+
+describe("version-gated fields", () => {
+  const item = (id: string) => itemSlot({ namespace: "minecraft", id });
+
+  const shaped = () =>
+    makeRecipe({
+      recipeType: RecipeType.Crafting,
+      crafting: { shapeless: false },
+      slots: { "crafting.1": item("stone"), "crafting.result": item("stone_button") },
+    });
+  const cooking = (recipeType: RecipeType) => () =>
+    makeRecipe({
+      recipeType,
+      slots: { "cooking.ingredient": item("beef"), "cooking.result": item("cooked_beef") },
+    });
+  const stonecutter = () =>
+    makeRecipe({
+      recipeType: RecipeType.Stonecutter,
+      slots: {
+        "stonecutter.ingredient": item("stone"),
+        "stonecutter.result": item("stone_bricks"),
+      },
+    });
+  const smithing = (recipeType: RecipeType) => () =>
+    makeRecipe({
+      recipeType,
+      smithing: { trimPattern: "minecraft:bolt" },
+      slots: {
+        "smithing.template": item("bolt_armor_trim_smithing_template"),
+        "smithing.base": item("iron_chestplate"),
+        "smithing.addition": item("copper_ingot"),
+        "smithing.result": item("diamond_chestplate"),
+      },
+    });
+
+  // `before` is the last version without the field, `from` the first with it
+  const categoryFrom119 = {
+    field: "category",
+    before: MinecraftVersion.V118,
+    from: MinecraftVersion.V119,
+  };
+  const notificationFrom261 = {
+    field: "show_notification",
+    before: MinecraftVersion.V12111,
+    from: MinecraftVersion.V261,
+  };
+
+  it.each([
+    { label: "shaped crafting category", makeState: shaped, ...categoryFrom119 },
+    { label: "smelting category", makeState: cooking(RecipeType.Smelting), ...categoryFrom119 },
+    {
+      label: "shaped crafting show_notification",
+      makeState: shaped,
+      field: "show_notification",
+      before: MinecraftVersion.V118,
+      from: MinecraftVersion.V119,
+    },
+    ...[
+      RecipeType.Smelting,
+      RecipeType.Blasting,
+      RecipeType.Smoking,
+      RecipeType.CampfireCooking,
+      RecipeType.SmithingTransform,
+      RecipeType.SmithingTrim,
+    ].map((type) => ({
+      label: `${type} show_notification`,
+      makeState: type.startsWith("smithing") ? smithing(type) : cooking(type),
+      ...notificationFrom261,
+    })),
+    { label: "stonecutting show_notification", makeState: stonecutter, ...notificationFrom261 },
+    {
+      label: "smithing trim pattern",
+      makeState: smithing(RecipeType.SmithingTrim),
+      field: "pattern",
+      before: MinecraftVersion.V1214,
+      from: MinecraftVersion.V1215,
+    },
+  ])("$label starts at $from", ({ makeState, field, before, from }) => {
+    const state = makeState();
+    state.category = "misc";
+    state.showNotification = false;
+
+    expect(generate({ state, version: before })).not.toHaveProperty(field);
+    expect(generate({ state, version: from })).toHaveProperty(field);
+  });
 });

@@ -103,30 +103,23 @@ describe("generate transmute", () => {
     ).toThrow("Cannot generate output for unresolved custom_item reference");
   });
 
-  it("emits show_notification for 26.1 transmute recipes", () => {
-    const formatter = createRecipeFormatter(MinecraftVersion.V261);
+  it.each([
+    [MinecraftVersion.V12111, false],
+    [MinecraftVersion.V261, true],
+  ])("emits show_notification on %s: %s", (version, emitted) => {
+    const formatter = createRecipeFormatter(version);
+    const recipe = buildJava({
+      state: {
+        input: { kind: "item", id: { id: "shulker_box", namespace: "minecraft" } },
+        material: { kind: "item", id: { id: "blue_dye", namespace: "minecraft" } },
+        result: { kind: "item", id: { id: "blue_shulker_box", namespace: "minecraft" } },
+        group: "",
+        showNotification: false,
+      },
+      formatter,
+      version,
+    });
 
-    expect(
-      buildJava({
-        state: {
-          input: {
-            kind: "item",
-            id: { id: "shulker_box", namespace: "minecraft" },
-          },
-          material: {
-            kind: "item",
-            id: { id: "blue_dye", namespace: "minecraft" },
-          },
-          result: {
-            kind: "item",
-            id: { id: "blue_shulker_box", namespace: "minecraft" },
-          },
-          group: "",
-          showNotification: false,
-        },
-        formatter,
-        version: MinecraftVersion.V261,
-      }),
-    ).toMatchObject({ show_notification: false });
+    expect("show_notification" in recipe).toBe(emitted);
   });
 });
