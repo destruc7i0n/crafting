@@ -42,6 +42,8 @@ const ignoredJavaIds = new Set([
   "minecraft:furnace_minecart",
   "minecraft:knowledge_book",
   "minecraft:spectral_arrow",
+  // bedrock tipped arrows need a potion data value, arrow:0 is a plain arrow
+  "minecraft:tipped_arrow",
 ]);
 
 // bedrock's map_filled variants in Mojang/bedrock-samples, resource_pack/textures/item_texture.json

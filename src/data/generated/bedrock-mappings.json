@@ -291,10 +291,7 @@
   },
   "minecraft:test_block": null,
   "minecraft:test_instance_block": null,
-  "minecraft:tipped_arrow": {
-    "id": "minecraft:arrow",
-    "data": 0
-  },
+  "minecraft:tipped_arrow": null,
   "minecraft:warm_ocean_ruins_map": {
     "id": "minecraft:filled_map",
     "data": 26
