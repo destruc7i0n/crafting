@@ -120,17 +120,19 @@ const fetchBedrockMappings = async () => {
       continue;
     }
 
-    // if bedrock now has the same id directly, let it pass through unchanged.
-    if (validBedrockIds.has(javaId)) {
-      continue;
-    }
-
     candidates.push({
       javaId,
       bedrockId: entry.bedrock_identifier,
       bedrockData: entry.bedrock_data ?? 0,
     });
   }
+
+  // texture items that keep their java id in bedrock
+  const remappedJavaIds = new Set([
+    ...Object.keys(translations),
+    ...candidates.map((c) => c.javaId),
+  ]);
+  const passthroughItemIds = new Set([...textureItemIds].filter((id) => !remappedJavaIds.has(id)));
 
   const mappedTargetCounts = new Map<string, number>();
 
@@ -147,7 +149,7 @@ const fetchBedrockMappings = async () => {
 
   for (const candidate of candidates) {
     const sharesMappedTarget = (mappedTargetCounts.get(candidate.bedrockId) ?? 0) > 1;
-    const collidesWithDirectTextureItem = textureItemIds.has(candidate.bedrockId);
+    const collidesWithDirectTextureItem = passthroughItemIds.has(candidate.bedrockId);
     const needsData = sharesMappedTarget || collidesWithDirectTextureItem;
 
     // keep `data` for shared bedrock item families like banners/beds
