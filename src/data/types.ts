@@ -20,6 +20,7 @@ export enum MinecraftVersion {
   V261 = "26.1",
   V262 = "26.2",
   V263 = "26.3",
+  V264 = "26.4",
 }
 
 export enum RecipeType {
