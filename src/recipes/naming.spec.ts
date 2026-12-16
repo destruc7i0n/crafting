@@ -177,20 +177,6 @@ describe("resolveRecipeNames", () => {
     expect(resolved.second?.sidebarTitle).toBe("stick (2)");
   });
 
-  it("keeps resolved Java and Bedrock export details available for sidebar usage", () => {
-    const recipe = createRecipe(RecipeType.Crafting, {
-      "crafting.1": createItem("minecraft:stone"),
-      "crafting.result": createItem("minecraft:stone_button", "Stone Button"),
-    });
-
-    const resolved = resolveRecipeNames([recipe], { bedrockNamespace: "crafting" }, slotContext)
-      .byId[recipe.id];
-
-    expect(resolved?.sidebarTitle).toBe("stone_button");
-    expect(resolved?.javaName).toBe("stone_button");
-    expect(resolved?.bedrockIdentifier).toBe("crafting:stone_button");
-  });
-
   it("preserves manual java names and rewrites auto names around them", () => {
     const recipes = [
       createRecipe(

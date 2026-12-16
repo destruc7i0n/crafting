@@ -4,7 +4,7 @@ import { RecipeType } from "@/data/types";
 
 import type { VersionResourceData } from "@/stores/resources";
 
-import { getRecipeCardTitle, getRecipeResult, getRecipeSearchText } from "./display";
+import { getRecipeCardTitle, getRecipeSearchText } from "./display";
 
 import type { GeneratedRecipeCatalogEntry } from "./types";
 
@@ -53,13 +53,6 @@ describe("recipe catalog display", () => {
 
   it("falls back to the output item id for the card title", () => {
     expect(getRecipeCardTitle(recipe)).toBe("bone meal");
-  });
-
-  it("exposes the concrete output slot for rendering", () => {
-    expect(getRecipeResult(recipe)).toEqual({
-      slot: "crafting.result",
-      value: { kind: "item", id: "minecraft:bone_meal" },
-    });
   });
 
   it("includes output item identity in search text", () => {

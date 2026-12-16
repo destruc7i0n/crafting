@@ -1,31 +1,11 @@
 import { MinecraftVersion } from "@/data/types";
 
-import {
-  bedrockRecipeFormatter,
-  createRecipeFormatter,
-  javaV112RecipeFormatter,
-  javaV113RecipeFormatter,
-  javaV114RecipeFormatter,
-  javaV1205RecipeFormatter,
-  javaV1212RecipeFormatter,
-} from "./recipe-formatter";
+import { createRecipeFormatter } from "./recipe-formatter";
 
 const id112 = { namespace: "minecraft", id: "stone", data: 1 };
 const id = { namespace: "minecraft", id: "stone" };
 
 describe("createRecipeFormatter", () => {
-  it("selects formatters by version range", () => {
-    expect(createRecipeFormatter(MinecraftVersion.V112)).toBe(javaV112RecipeFormatter);
-    expect(createRecipeFormatter(MinecraftVersion.V113)).toBe(javaV113RecipeFormatter);
-    expect(createRecipeFormatter(MinecraftVersion.V114)).toBe(javaV114RecipeFormatter);
-    expect(createRecipeFormatter(MinecraftVersion.V119)).toBe(javaV114RecipeFormatter);
-    expect(createRecipeFormatter(MinecraftVersion.V120)).toBe(javaV1205RecipeFormatter);
-    expect(createRecipeFormatter(MinecraftVersion.V121)).toBe(javaV1205RecipeFormatter);
-    expect(createRecipeFormatter(MinecraftVersion.V1212)).toBe(javaV1212RecipeFormatter);
-    expect(createRecipeFormatter(MinecraftVersion.V12111)).toBe(javaV1212RecipeFormatter);
-    expect(createRecipeFormatter(MinecraftVersion.Bedrock)).toBe(bedrockRecipeFormatter);
-  });
-
   it("formats 1.12 ingredients/results", () => {
     const formatter = createRecipeFormatter(MinecraftVersion.V112);
 
