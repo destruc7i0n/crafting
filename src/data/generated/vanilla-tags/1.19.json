@@ -15,6 +15,14 @@
     "minecraft:tipped_arrow",
     "minecraft:spectral_arrow"
   ],
+  "minecraft:axes": [
+    "minecraft:diamond_axe",
+    "minecraft:stone_axe",
+    "minecraft:golden_axe",
+    "minecraft:netherite_axe",
+    "minecraft:wooden_axe",
+    "minecraft:iron_axe"
+  ],
   "minecraft:axolotl_tempt_items": [
     "minecraft:tropical_fish_bucket"
   ],
@@ -211,6 +219,10 @@
     "minecraft:music_disc_11",
     "minecraft:music_disc_wait"
   ],
+  "minecraft:creeper_igniters": [
+    "minecraft:flint_and_steel",
+    "minecraft:fire_charge"
+  ],
   "minecraft:crimson_stems": [
     "minecraft:crimson_stem",
     "minecraft:stripped_crimson_stem",
@@ -288,6 +300,17 @@
     "minecraft:emerald_ore",
     "minecraft:deepslate_emerald_ore"
   ],
+  "minecraft:fence_gates": [
+    "minecraft:acacia_fence_gate",
+    "minecraft:birch_fence_gate",
+    "minecraft:dark_oak_fence_gate",
+    "minecraft:jungle_fence_gate",
+    "minecraft:oak_fence_gate",
+    "minecraft:spruce_fence_gate",
+    "minecraft:crimson_fence_gate",
+    "minecraft:warped_fence_gate",
+    "minecraft:mangrove_fence_gate"
+  ],
   "minecraft:fences": [
     "minecraft:oak_fence",
     "minecraft:acacia_fence",
@@ -345,6 +368,14 @@
     "minecraft:gold_ore",
     "minecraft:nether_gold_ore",
     "minecraft:deepslate_gold_ore"
+  ],
+  "minecraft:hoes": [
+    "minecraft:diamond_hoe",
+    "minecraft:stone_hoe",
+    "minecraft:golden_hoe",
+    "minecraft:netherite_hoe",
+    "minecraft:wooden_hoe",
+    "minecraft:iron_hoe"
   ],
   "minecraft:ignored_by_piglin_babies": [
     "minecraft:leather"
@@ -505,14 +536,13 @@
     "minecraft:stripped_oak_log",
     "minecraft:stripped_oak_wood"
   ],
-  "minecraft:overworld_natural_logs": [
-    "minecraft:acacia_log",
-    "minecraft:birch_log",
-    "minecraft:oak_log",
-    "minecraft:jungle_log",
-    "minecraft:spruce_log",
-    "minecraft:dark_oak_log",
-    "minecraft:mangrove_log"
+  "minecraft:pickaxes": [
+    "minecraft:diamond_pickaxe",
+    "minecraft:stone_pickaxe",
+    "minecraft:golden_pickaxe",
+    "minecraft:netherite_pickaxe",
+    "minecraft:wooden_pickaxe",
+    "minecraft:iron_pickaxe"
   ],
   "minecraft:piglin_food": [
     "minecraft:porkchop",
@@ -585,6 +615,14 @@
     "minecraft:azalea",
     "minecraft:flowering_azalea",
     "minecraft:mangrove_propagule"
+  ],
+  "minecraft:shovels": [
+    "minecraft:diamond_shovel",
+    "minecraft:stone_shovel",
+    "minecraft:golden_shovel",
+    "minecraft:netherite_shovel",
+    "minecraft:wooden_shovel",
+    "minecraft:iron_shovel"
   ],
   "minecraft:signs": [
     "minecraft:oak_sign",
@@ -668,6 +706,10 @@
     "minecraft:lily_of_the_valley",
     "minecraft:wither_rose"
   ],
+  "minecraft:smelts_to_glass": [
+    "minecraft:sand",
+    "minecraft:red_sand"
+  ],
   "minecraft:soul_fire_base_blocks": [
     "minecraft:soul_sand",
     "minecraft:soul_soil"
@@ -746,6 +788,14 @@
     "minecraft:blackstone",
     "minecraft:cobbled_deepslate"
   ],
+  "minecraft:swords": [
+    "minecraft:diamond_sword",
+    "minecraft:stone_sword",
+    "minecraft:golden_sword",
+    "minecraft:netherite_sword",
+    "minecraft:wooden_sword",
+    "minecraft:iron_sword"
+  ],
   "minecraft:tall_flowers": [
     "minecraft:sunflower",
     "minecraft:lilac",
@@ -770,6 +820,39 @@
     "minecraft:green_terracotta",
     "minecraft:red_terracotta",
     "minecraft:black_terracotta"
+  ],
+  "minecraft:tools": [
+    "minecraft:diamond_sword",
+    "minecraft:stone_sword",
+    "minecraft:golden_sword",
+    "minecraft:netherite_sword",
+    "minecraft:wooden_sword",
+    "minecraft:iron_sword",
+    "minecraft:diamond_axe",
+    "minecraft:stone_axe",
+    "minecraft:golden_axe",
+    "minecraft:netherite_axe",
+    "minecraft:wooden_axe",
+    "minecraft:iron_axe",
+    "minecraft:diamond_pickaxe",
+    "minecraft:stone_pickaxe",
+    "minecraft:golden_pickaxe",
+    "minecraft:netherite_pickaxe",
+    "minecraft:wooden_pickaxe",
+    "minecraft:iron_pickaxe",
+    "minecraft:diamond_shovel",
+    "minecraft:stone_shovel",
+    "minecraft:golden_shovel",
+    "minecraft:netherite_shovel",
+    "minecraft:wooden_shovel",
+    "minecraft:iron_shovel",
+    "minecraft:diamond_hoe",
+    "minecraft:stone_hoe",
+    "minecraft:golden_hoe",
+    "minecraft:netherite_hoe",
+    "minecraft:wooden_hoe",
+    "minecraft:iron_hoe",
+    "minecraft:trident"
   ],
   "minecraft:trapdoors": [
     "minecraft:acacia_trapdoor",

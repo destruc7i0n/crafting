@@ -2102,15 +2102,7 @@
         "kind": "item",
         "id": "minecraft:blue_ice"
       },
-      "crafting.1": {
-        "kind": "item",
-        "id": "minecraft:packed_ice"
-      },
-      "crafting.2": {
-        "kind": "item",
-        "id": "minecraft:packed_ice"
-      },
-      "crafting.3": {
+      "crafting.5": {
         "kind": "item",
         "id": "minecraft:packed_ice"
       },
@@ -2118,19 +2110,27 @@
         "kind": "item",
         "id": "minecraft:packed_ice"
       },
-      "crafting.5": {
-        "kind": "item",
-        "id": "minecraft:packed_ice"
-      },
       "crafting.6": {
         "kind": "item",
         "id": "minecraft:packed_ice"
       },
-      "crafting.7": {
+      "crafting.2": {
         "kind": "item",
         "id": "minecraft:packed_ice"
       },
       "crafting.8": {
+        "kind": "item",
+        "id": "minecraft:packed_ice"
+      },
+      "crafting.1": {
+        "kind": "item",
+        "id": "minecraft:packed_ice"
+      },
+      "crafting.3": {
+        "kind": "item",
+        "id": "minecraft:packed_ice"
+      },
+      "crafting.7": {
         "kind": "item",
         "id": "minecraft:packed_ice"
       },
@@ -8722,7 +8722,7 @@
     "slots": {
       "cooking.ingredient": {
         "kind": "tag",
-        "id": "minecraft:sand"
+        "id": "minecraft:smelts_to_glass"
       },
       "cooking.result": {
         "kind": "item",
@@ -10596,15 +10596,7 @@
         "kind": "item",
         "id": "minecraft:hay_block"
       },
-      "crafting.1": {
-        "kind": "item",
-        "id": "minecraft:wheat"
-      },
-      "crafting.2": {
-        "kind": "item",
-        "id": "minecraft:wheat"
-      },
-      "crafting.3": {
+      "crafting.5": {
         "kind": "item",
         "id": "minecraft:wheat"
       },
@@ -10612,19 +10604,27 @@
         "kind": "item",
         "id": "minecraft:wheat"
       },
-      "crafting.5": {
-        "kind": "item",
-        "id": "minecraft:wheat"
-      },
       "crafting.6": {
         "kind": "item",
         "id": "minecraft:wheat"
       },
-      "crafting.7": {
+      "crafting.2": {
         "kind": "item",
         "id": "minecraft:wheat"
       },
       "crafting.8": {
+        "kind": "item",
+        "id": "minecraft:wheat"
+      },
+      "crafting.1": {
+        "kind": "item",
+        "id": "minecraft:wheat"
+      },
+      "crafting.3": {
+        "kind": "item",
+        "id": "minecraft:wheat"
+      },
+      "crafting.7": {
         "kind": "item",
         "id": "minecraft:wheat"
       },
@@ -14828,15 +14828,7 @@
         "kind": "item",
         "id": "minecraft:melon"
       },
-      "crafting.1": {
-        "kind": "item",
-        "id": "minecraft:melon_slice"
-      },
-      "crafting.2": {
-        "kind": "item",
-        "id": "minecraft:melon_slice"
-      },
-      "crafting.3": {
+      "crafting.5": {
         "kind": "item",
         "id": "minecraft:melon_slice"
       },
@@ -14844,19 +14836,27 @@
         "kind": "item",
         "id": "minecraft:melon_slice"
       },
-      "crafting.5": {
-        "kind": "item",
-        "id": "minecraft:melon_slice"
-      },
       "crafting.6": {
         "kind": "item",
         "id": "minecraft:melon_slice"
       },
-      "crafting.7": {
+      "crafting.2": {
         "kind": "item",
         "id": "minecraft:melon_slice"
       },
       "crafting.8": {
+        "kind": "item",
+        "id": "minecraft:melon_slice"
+      },
+      "crafting.1": {
+        "kind": "item",
+        "id": "minecraft:melon_slice"
+      },
+      "crafting.3": {
+        "kind": "item",
+        "id": "minecraft:melon_slice"
+      },
+      "crafting.7": {
         "kind": "item",
         "id": "minecraft:melon_slice"
       },
@@ -15472,15 +15472,7 @@
         "kind": "item",
         "id": "minecraft:music_disc_5"
       },
-      "crafting.1": {
-        "kind": "item",
-        "id": "minecraft:disc_fragment_5"
-      },
-      "crafting.2": {
-        "kind": "item",
-        "id": "minecraft:disc_fragment_5"
-      },
-      "crafting.3": {
+      "crafting.5": {
         "kind": "item",
         "id": "minecraft:disc_fragment_5"
       },
@@ -15488,19 +15480,27 @@
         "kind": "item",
         "id": "minecraft:disc_fragment_5"
       },
-      "crafting.5": {
-        "kind": "item",
-        "id": "minecraft:disc_fragment_5"
-      },
       "crafting.6": {
         "kind": "item",
         "id": "minecraft:disc_fragment_5"
       },
-      "crafting.7": {
+      "crafting.2": {
         "kind": "item",
         "id": "minecraft:disc_fragment_5"
       },
       "crafting.8": {
+        "kind": "item",
+        "id": "minecraft:disc_fragment_5"
+      },
+      "crafting.1": {
+        "kind": "item",
+        "id": "minecraft:disc_fragment_5"
+      },
+      "crafting.3": {
+        "kind": "item",
+        "id": "minecraft:disc_fragment_5"
+      },
+      "crafting.7": {
         "kind": "item",
         "id": "minecraft:disc_fragment_5"
       },
@@ -15719,15 +15719,7 @@
         "kind": "item",
         "id": "minecraft:nether_wart_block"
       },
-      "crafting.1": {
-        "kind": "item",
-        "id": "minecraft:nether_wart"
-      },
-      "crafting.2": {
-        "kind": "item",
-        "id": "minecraft:nether_wart"
-      },
-      "crafting.3": {
+      "crafting.5": {
         "kind": "item",
         "id": "minecraft:nether_wart"
       },
@@ -15735,19 +15727,27 @@
         "kind": "item",
         "id": "minecraft:nether_wart"
       },
-      "crafting.5": {
-        "kind": "item",
-        "id": "minecraft:nether_wart"
-      },
       "crafting.6": {
         "kind": "item",
         "id": "minecraft:nether_wart"
       },
-      "crafting.7": {
+      "crafting.2": {
         "kind": "item",
         "id": "minecraft:nether_wart"
       },
       "crafting.8": {
+        "kind": "item",
+        "id": "minecraft:nether_wart"
+      },
+      "crafting.1": {
+        "kind": "item",
+        "id": "minecraft:nether_wart"
+      },
+      "crafting.3": {
+        "kind": "item",
+        "id": "minecraft:nether_wart"
+      },
+      "crafting.7": {
         "kind": "item",
         "id": "minecraft:nether_wart"
       },
@@ -19070,15 +19070,7 @@
         "kind": "item",
         "id": "minecraft:prismarine_bricks"
       },
-      "crafting.1": {
-        "kind": "item",
-        "id": "minecraft:prismarine_shard"
-      },
-      "crafting.2": {
-        "kind": "item",
-        "id": "minecraft:prismarine_shard"
-      },
-      "crafting.3": {
+      "crafting.5": {
         "kind": "item",
         "id": "minecraft:prismarine_shard"
       },
@@ -19086,19 +19078,27 @@
         "kind": "item",
         "id": "minecraft:prismarine_shard"
       },
-      "crafting.5": {
-        "kind": "item",
-        "id": "minecraft:prismarine_shard"
-      },
       "crafting.6": {
         "kind": "item",
         "id": "minecraft:prismarine_shard"
       },
-      "crafting.7": {
+      "crafting.2": {
         "kind": "item",
         "id": "minecraft:prismarine_shard"
       },
       "crafting.8": {
+        "kind": "item",
+        "id": "minecraft:prismarine_shard"
+      },
+      "crafting.1": {
+        "kind": "item",
+        "id": "minecraft:prismarine_shard"
+      },
+      "crafting.3": {
+        "kind": "item",
+        "id": "minecraft:prismarine_shard"
+      },
+      "crafting.7": {
         "kind": "item",
         "id": "minecraft:prismarine_shard"
       },

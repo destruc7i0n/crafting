@@ -4,7 +4,28 @@ import path from "node:path";
 
 import { $ } from "bun";
 
+import { MinecraftVersion } from "@/data/types";
+
 const mcmetaRepoUrl = "https://github.com/misode/mcmeta.git";
+
+const mcmetaVersionOverrides: Partial<Record<MinecraftVersion, string>> = {
+  [MinecraftVersion.V114]: "1.14.4", // cut sandstone slabs in #slabs
+  [MinecraftVersion.V115]: "1.15.2",
+  [MinecraftVersion.V116]: "1.16.5", // furnace recipe uses #stone_crafting_materials
+  [MinecraftVersion.V117]: "1.17.1",
+  [MinecraftVersion.V118]: "1.18.2",
+  [MinecraftVersion.V119]: "1.19.4", // adds #axes, #swords etc
+  [MinecraftVersion.V120]: "1.20.6", // scute -> turtle_scute, wolf armor
+  [MinecraftVersion.V121]: "1.21.1",
+  [MinecraftVersion.V1212]: "1.21.3",
+  [MinecraftVersion.V1217]: "1.21.8",
+  [MinecraftVersion.V1219]: "1.21.10",
+  [MinecraftVersion.V261]: "26.1.2",
+};
+
+export function getMcmetaVersion(version: MinecraftVersion): string {
+  return mcmetaVersionOverrides[version] ?? version;
+}
 
 export async function cloneMcmetaRepo(): Promise<string> {
   const tempDir = await mkdtemp(path.join(os.tmpdir(), "crafting-vanilla-data-"));

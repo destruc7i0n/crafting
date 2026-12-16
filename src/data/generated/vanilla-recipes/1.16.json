@@ -2467,16 +2467,16 @@
         "id": "minecraft:blaze_rod"
       },
       "crafting.7": {
-        "kind": "item",
-        "id": "minecraft:cobblestone"
+        "kind": "tag",
+        "id": "minecraft:stone_crafting_materials"
       },
       "crafting.8": {
-        "kind": "item",
-        "id": "minecraft:cobblestone"
+        "kind": "tag",
+        "id": "minecraft:stone_crafting_materials"
       },
       "crafting.9": {
-        "kind": "item",
-        "id": "minecraft:cobblestone"
+        "kind": "tag",
+        "id": "minecraft:stone_crafting_materials"
       }
     }
   },
@@ -7157,35 +7157,35 @@
       },
       "crafting.1": {
         "kind": "tag",
-        "id": "minecraft:furnace_materials"
+        "id": "minecraft:stone_crafting_materials"
       },
       "crafting.2": {
         "kind": "tag",
-        "id": "minecraft:furnace_materials"
+        "id": "minecraft:stone_crafting_materials"
       },
       "crafting.3": {
         "kind": "tag",
-        "id": "minecraft:furnace_materials"
+        "id": "minecraft:stone_crafting_materials"
       },
       "crafting.4": {
         "kind": "tag",
-        "id": "minecraft:furnace_materials"
+        "id": "minecraft:stone_crafting_materials"
       },
       "crafting.6": {
         "kind": "tag",
-        "id": "minecraft:furnace_materials"
+        "id": "minecraft:stone_crafting_materials"
       },
       "crafting.7": {
         "kind": "tag",
-        "id": "minecraft:furnace_materials"
+        "id": "minecraft:stone_crafting_materials"
       },
       "crafting.8": {
         "kind": "tag",
-        "id": "minecraft:furnace_materials"
+        "id": "minecraft:stone_crafting_materials"
       },
       "crafting.9": {
         "kind": "tag",
-        "id": "minecraft:furnace_materials"
+        "id": "minecraft:stone_crafting_materials"
       }
     }
   },
