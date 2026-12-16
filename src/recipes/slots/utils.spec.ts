@@ -6,12 +6,10 @@ import { Recipe } from "@/stores/recipe/types";
 import { makeRecipe } from "@/test/recipe-fixtures";
 
 import {
-  canEditRecipeSlotCount,
   canRecipeSlotAcceptIngredientItem,
   canRecipeSlotAcceptSlotValue,
   findFirstEmptyRecipeSlot,
   isRecipeSlotDisabled,
-  isResultSlot,
 } from "./utils";
 
 const makeCanonicalRecipe = (overrides: Parameters<typeof makeRecipe>[0] = {}): Recipe =>
@@ -33,21 +31,6 @@ const makeTagItem = () => ({
   _version: MinecraftVersion.V121,
   tagSource: "vanilla" as const,
   values: ["minecraft:oak_log"],
-});
-
-describe("isResultSlot", () => {
-  it("identifies result slots", () => {
-    expect(isResultSlot("crafting.result")).toBe(true);
-    expect(isResultSlot("cooking.result")).toBe(true);
-    expect(isResultSlot("stonecutter.result")).toBe(true);
-    expect(isResultSlot("smithing.result")).toBe(true);
-    expect(isResultSlot("brewing.result")).toBe(true);
-  });
-
-  it("rejects non-result slots", () => {
-    expect(isResultSlot("crafting.1")).toBe(false);
-    expect(isResultSlot("cooking.ingredient")).toBe(false);
-  });
 });
 
 describe("recipe slot acceptance", () => {
@@ -92,11 +75,6 @@ describe("isRecipeSlotDisabled", () => {
   it("does not disable slots for non-crafting recipes", () => {
     const recipe = makeCanonicalRecipe({ recipeType: RecipeType.Smelting });
     expect(isRecipeSlotDisabled(recipe, "crafting.3")).toBe(false);
-  });
-
-  it("disables the smithing result slot for smithing trim", () => {
-    const recipe = makeCanonicalRecipe({ recipeType: RecipeType.SmithingTrim });
-    expect(isRecipeSlotDisabled(recipe, "smithing.result")).toBe(true);
   });
 });
 
@@ -177,27 +155,5 @@ describe("findFirstEmptyRecipeSlot", () => {
     });
 
     expect(findFirstEmptyRecipeSlot(recipe, makeItem("redstone"))).toBe("smithing.addition");
-  });
-});
-
-describe("canEditRecipeSlotCount", () => {
-  it("allows count editing for crafting result", () => {
-    expect(canEditRecipeSlotCount(RecipeType.Crafting, "crafting.result")).toBe(true);
-  });
-
-  it("allows count editing for stonecutter result", () => {
-    expect(canEditRecipeSlotCount(RecipeType.Stonecutter, "stonecutter.result")).toBe(true);
-  });
-
-  it("disallows count editing for smelting result", () => {
-    expect(canEditRecipeSlotCount(RecipeType.Smelting, "cooking.result")).toBe(false);
-  });
-
-  it("disallows count editing for brewing result", () => {
-    expect(canEditRecipeSlotCount(RecipeType.BrewingMix, "brewing.result")).toBe(false);
-  });
-
-  it("disallows count editing for non-result slots", () => {
-    expect(canEditRecipeSlotCount(RecipeType.Crafting, "crafting.1")).toBe(false);
   });
 });

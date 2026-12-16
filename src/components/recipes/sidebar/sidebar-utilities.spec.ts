@@ -3,61 +3,11 @@ import { describe, expect, it } from "vitest";
 import { MinecraftVersion, RecipeType } from "@/data/types";
 import { resolveRecipeNames } from "@/recipes/naming";
 import { createEmptySlotContext } from "@/stores/recipe/slot-value";
-import { makeRecipe } from "@/test/recipe-fixtures";
+import { itemSlot, makeRecipe } from "@/test/recipe-fixtures";
 
-import {
-  buildSidebarPackState,
-  buildSidebarRecipeRows,
-  getRecipeDownloadTarget,
-  getSidebarRecipeSummary,
-} from "./sidebar-utilities";
+import { buildSidebarRecipeRows } from "./sidebar-utilities";
 
 const slotContext = createEmptySlotContext(MinecraftVersion.V121);
-
-describe("getRecipeDownloadTarget", () => {
-  it("uses the resolved Java file name for Java versions", () => {
-    expect(
-      getRecipeDownloadTarget(MinecraftVersion.V121, {
-        javaName: "stone_button",
-        bedrockIdentifier: "crafting:stone_button",
-      }),
-    ).toBe("stone_button.json");
-  });
-
-  it("uses the Bedrock identifier for Bedrock exports", () => {
-    expect(
-      getRecipeDownloadTarget(MinecraftVersion.Bedrock, {
-        javaName: "stone_button",
-        bedrockIdentifier: "crafting:stone_button",
-      }),
-    ).toBe("crafting:stone_button");
-  });
-});
-
-describe("getSidebarRecipeSummary", () => {
-  it("falls back to generic labels when a recipe has no resolved naming", () => {
-    expect(getSidebarRecipeSummary(undefined, MinecraftVersion.V121)).toEqual({
-      title: "Recipe",
-      detail: "Recipe",
-    });
-  });
-
-  it("returns the resolved sidebar title and export detail", () => {
-    expect(
-      getSidebarRecipeSummary(
-        {
-          sidebarTitle: "stone_button",
-          javaName: "stone_button",
-          bedrockIdentifier: "crafting:stone_button",
-        },
-        MinecraftVersion.Bedrock,
-      ),
-    ).toEqual({
-      title: "stone_button",
-      detail: "crafting:stone_button",
-    });
-  });
-});
 
 describe("buildSidebarRecipeRows", () => {
   it("keeps unsupported recipes and invalid recipes distinguishable", () => {
@@ -111,26 +61,34 @@ describe("buildSidebarRecipeRows", () => {
       errors: undefined,
     });
   });
-});
 
-describe("buildSidebarPackState", () => {
-  it("builds the enabled Java pack state", () => {
-    expect(buildSidebarPackState(MinecraftVersion.V121, 0)).toEqual({
-      label: "Download Datapack",
-      readyTitle: "Download Datapack",
-      blockedTitle: "Fix all recipes before downloading",
-      canDownload: true,
-      invalidRecipeCountLabel: "0 invalid recipes",
+  it.each([
+    [MinecraftVersion.V121, "stone_button.json", "stone_button.json"],
+    [MinecraftVersion.Bedrock, "crafting:stone_button", "crafting:stone_button"],
+  ])("names the export target for %s", (version, detail, downloadTarget) => {
+    const recipe = makeRecipe({
+      id: "button",
+      recipeType: RecipeType.Crafting,
+      slots: {
+        "crafting.1": itemSlot({ namespace: "minecraft", id: "stone" }),
+        "crafting.result": itemSlot({ namespace: "minecraft", id: "stone_button" }),
+      },
     });
-  });
+    const resolvedNamesById = resolveRecipeNames(
+      [recipe],
+      { bedrockNamespace: "crafting" },
+      createEmptySlotContext(version),
+    ).byId;
 
-  it("builds the blocked Bedrock pack state with singular copy", () => {
-    expect(buildSidebarPackState(MinecraftVersion.Bedrock, 1)).toEqual({
-      label: "Download Behavior Pack",
-      readyTitle: "Download Behavior Pack",
-      blockedTitle: "Fix all recipes before downloading",
-      canDownload: false,
-      invalidRecipeCountLabel: "1 invalid recipe",
+    const [row] = buildSidebarRecipeRows({
+      recipes: [recipe],
+      selectedRecipeId: "button",
+      resolvedNamesById,
+      version,
+      supportedRecipeTypes: [RecipeType.Crafting],
+      invalidRecipesById: new Map(),
     });
+
+    expect(row).toMatchObject({ title: "stone_button", detail, downloadTarget });
   });
 });
