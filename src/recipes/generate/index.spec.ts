@@ -255,6 +255,32 @@ describe("generate orchestrator", () => {
     );
   });
 
+  // 1.19.4 only uses the new smithing menu with the update_1_20 experiment on
+  const legacySmithing = () =>
+    makeRecipe({
+      recipeType: RecipeType.Smithing,
+      slots: {
+        "smithing.base": itemSlot({ namespace: "minecraft", id: "diamond_axe" }),
+        "smithing.addition": itemSlot({ namespace: "minecraft", id: "netherite_ingot" }),
+        "smithing.result": itemSlot({ namespace: "minecraft", id: "netherite_axe" }),
+      },
+    });
+
+  it('generates legacy "smithing" in Java 1.19.4', () => {
+    expect(generate({ state: legacySmithing(), version: MinecraftVersion.V119 })).toEqual({
+      type: "minecraft:smithing",
+      result: { item: "minecraft:netherite_axe" },
+      base: { item: "minecraft:diamond_axe" },
+      addition: { item: "minecraft:netherite_ingot" },
+    });
+  });
+
+  it('throws when recipe type "smithing" is unavailable in Java 1.20.6', () => {
+    expect(() => generate({ state: legacySmithing(), version: MinecraftVersion.V120 })).toThrow(
+      'Recipe type "smithing" is not available in Java 1.20.6',
+    );
+  });
+
   it('throws when recipe type "smithing" is unavailable in Bedrock', () => {
     const state = makeRecipe({
       ...recipeStateDefaults,

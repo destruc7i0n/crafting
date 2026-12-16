@@ -66,7 +66,7 @@ export const recipeTypeAvailability = {
   [RecipeType.Stonecutter]: { minVersion: MinecraftVersion.V114 },
   [RecipeType.Smithing]: {
     minVersion: MinecraftVersion.V116,
-    maxVersion: MinecraftVersion.V118,
+    maxVersion: MinecraftVersion.V119,
   },
   [RecipeType.SmithingTransform]: { minVersion: MinecraftVersion.V119 },
   [RecipeType.SmithingTrim]: { minVersion: MinecraftVersion.V119 },
