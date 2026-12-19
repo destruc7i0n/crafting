@@ -30,6 +30,19 @@ Run tests:
 pnpm run test
 ```
 
+## Local datapack import
+
+This local version adds a Java datapack importer to the generator. Start the development app with:
+
+```sh
+pnpm install
+pnpm run dev
+```
+
+Open the local URL, choose a Java version, click **Import Datapack**, and select a datapack ZIP. Supported recipe files and item tags will replace the current editor content; after editing, use the existing datapack download button to export the result. Use **Download Images** to render every recipe preview into `recipe-images.zip` in one batch.
+
+The importer supports shaped and shapeless crafting, smelting, blasting, smoking, campfire cooking, stonecutting, smithing, smithing transform, smithing trim, and crafting transmute recipes. Unsupported recipe types are reported as warnings.
+
 ## Contribute
 
 Contributions are welcome.

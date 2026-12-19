@@ -4,6 +4,7 @@ import { ChevronDownIcon, ChevronUpIcon } from "lucide-react";
 
 import { RecipeTypeSelector } from "@/components/fields/recipe-type-selector";
 import { Footer } from "@/components/footer";
+import { DatapackImportButton } from "@/components/import/datapack-import-button";
 import { ItemsList } from "@/components/items-list/items-list";
 import { AppShell } from "@/components/layout/app-shell";
 import { HeaderNavLink } from "@/components/layout/header";
@@ -13,27 +14,28 @@ import { Preview } from "@/components/preview/preview";
 import { MobileRecipeSwitcher } from "@/components/recipes/sidebar/mobile-recipe-switcher";
 import { RecipeSidebar } from "@/components/recipes/sidebar/recipe-sidebar";
 import { useDndMonitor } from "@/hooks/use-dnd-monitor";
+import { useI18n } from "@/hooks/use-i18n";
 import { cn } from "@/lib/utils";
 import { useUIStore } from "@/stores/ui";
 
 import styles from "./creator.module.css";
 
-const navLink = (
-  <HeaderNavLink
-    to="/recipes/{-$version}"
-    params={{ version: undefined }}
-    search={{ q: "", recipeType: "all" }}
-  >
-    Recipes List
-  </HeaderNavLink>
-);
-
 export function CreatorView() {
   useDndMonitor();
+  const { t } = useI18n();
   const isMobileRecipeSidebarOpen = useUIStore((state) => state.isMobileRecipeSidebarOpen);
   const isRecipeSidebarExpanded = useUIStore((state) => state.isRecipeSidebarExpanded);
   const setMobileRecipeSidebarOpen = useUIStore((state) => state.setMobileRecipeSidebarOpen);
   const [isMobileTrayExpanded, setMobileTrayExpanded] = useState(true);
+  const navLink = (
+    <HeaderNavLink
+      to="/recipes/{-$version}"
+      params={{ version: undefined }}
+      search={{ q: "", recipeType: "all" }}
+    >
+      {t("nav.recipesList")}
+    </HeaderNavLink>
+  );
 
   const handleMobileTrayToggle = () => {
     if (isMobileTrayExpanded) {
@@ -45,7 +47,17 @@ export function CreatorView() {
 
   return (
     <>
-      <AppShell title="Crafting Generator" navLink={navLink} className={styles.shell} footer={null}>
+      <AppShell
+        title={t("app.title")}
+        navLink={navLink}
+        headerActions={
+          <>
+            <DatapackImportButton />
+          </>
+        }
+        className={styles.shell}
+        footer={null}
+      >
         <div
           className={cn(
             styles.frame,
@@ -93,7 +105,7 @@ export function CreatorView() {
               className={styles.trayToggle}
               aria-expanded={isMobileTrayExpanded}
             >
-              <span>Items & Tags</span>
+              <span>{t("sidebar.itemsTags")}</span>
               {isMobileTrayExpanded ? (
                 <ChevronDownIcon size={16} className="text-muted-foreground" />
               ) : (
@@ -113,7 +125,7 @@ export function CreatorView() {
           <div className={styles.sheetOverlay}>
             <button
               type="button"
-              aria-label="Close recipe sidebar"
+              aria-label={t("sidebar.close")}
               className={styles.sheetBackdrop}
               onClick={() => setMobileRecipeSidebarOpen(false)}
             />

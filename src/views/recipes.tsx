@@ -20,6 +20,7 @@ import {
 } from "@/components/recipes/catalog/recipe-catalog-grid";
 import { RecipeType } from "@/data/types";
 import { useDebouncedValue } from "@/hooks/use-debounced-value";
+import { useI18n } from "@/hooks/use-i18n";
 import { useResourcesForMinecraftVersion } from "@/hooks/use-resources-for-version";
 import { getRecipeCardTitle, getRecipeSearchText } from "@/recipes/catalog/display";
 import {
@@ -45,15 +46,15 @@ const catalogRecipeTypes = [
 
 const recipesRoute = getRouteApi("/recipes/{-$version}");
 
-const navLink = <HeaderNavLink to="/">Generator</HeaderNavLink>;
-
 export function RecipesView() {
+  const { t } = useI18n();
   const { version: routeVersion } = recipesRoute.useParams();
   const catalog = recipesRoute.useLoaderData();
   const search = recipesRoute.useSearch();
   const navigate = recipesRoute.useNavigate();
   const version = routeVersion ?? latestRecipeCatalogVersion;
   const previousScrollResetKeyRef = useRef(`${version}:${search.recipeType}`);
+  const navLink = <HeaderNavLink to="/">{t("nav.generator")}</HeaderNavLink>;
 
   const [searchInput, setSearchInput] = useState(search.q);
 
@@ -155,7 +156,7 @@ export function RecipesView() {
 
   return (
     <AppShell
-      title="Crafting Recipes"
+      title={t("catalog.title")}
       navLink={navLink}
       showHelp={false}
       className="min-h-screen"
@@ -179,7 +180,7 @@ export function RecipesView() {
 
         <section className="mx-auto flex min-h-0 w-full max-w-(--app-max-width) flex-1 flex-col p-2 md:p-4">
           {filteredRecipes.length === 0 ? (
-            <CatalogEmptyState>No recipes match the current search.</CatalogEmptyState>
+            <CatalogEmptyState>{t("catalog.empty")}</CatalogEmptyState>
           ) : (
             <RecipeCatalogGrid recipes={filteredRecipes} resources={resources} />
           )}

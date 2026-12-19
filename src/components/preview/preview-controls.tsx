@@ -5,6 +5,7 @@ import { EraserIcon, ImageDownIcon } from "lucide-react";
 import { Popover } from "@/components/popover/popover";
 import { Tooltip } from "@/components/tooltip/tooltip";
 import { useIsTouchDevice } from "@/hooks/use-is-touch-device";
+import { useI18n } from "@/hooks/use-i18n";
 import { trackRecipeAction } from "@/lib/analytics";
 import { clearSelectedRecipeAndSlotSelection } from "@/lib/editor-actions";
 import { cn } from "@/lib/utils";
@@ -21,6 +22,7 @@ type PreviewControlsProps = {
 };
 
 export function PreviewControls({ previewRef }: PreviewControlsProps) {
+  const { t } = useI18n();
   const [isExporting, setIsExporting] = useState(false);
   const [exportMenuKey, setExportMenuKey] = useState(0);
   const [isExportMenuOpen, setIsExportMenuOpen] = useState(false);
@@ -101,29 +103,29 @@ export function PreviewControls({ previewRef }: PreviewControlsProps) {
         }
         onOpenChange={setIsExportMenuOpen}
       >
-        <Tooltip content="Preview image" placement="top" disabled={isExportMenuOpen}>
+        <Tooltip content={t("preview.image")} placement="top" disabled={isExportMenuOpen}>
           <button
             type="button"
             className="border-border bg-background/90 text-foreground hover:bg-accent active:bg-accent/80 focus-visible:ring-ring inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-md border shadow-sm transition-colors focus-visible:ring-2 focus-visible:ring-inset disabled:cursor-not-allowed disabled:opacity-50"
             onClick={handleExportButtonClick}
-            aria-label="Preview image"
+            aria-label={t("preview.image")}
           >
             <ImageDownIcon size={14} />
-            <span className="sr-only">Preview image</span>
+            <span className="sr-only">{t("preview.image")}</span>
           </button>
         </Tooltip>
       </Popover>
 
-      <Tooltip content="Clear recipe" placement="top-end">
+      <Tooltip content={t("preview.clearRecipe")} placement="top-end">
         <button
           type="button"
           className="border-border bg-background/90 text-foreground hover:bg-accent active:bg-accent/80 focus-visible:ring-ring inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-md border shadow-sm transition-colors focus-visible:ring-2 focus-visible:ring-inset disabled:cursor-not-allowed disabled:opacity-50"
           onClick={handleClearRecipe}
           disabled={!hasFilledSlots}
-          aria-label="Clear recipe"
+          aria-label={t("preview.clearRecipe")}
         >
           <EraserIcon size={14} />
-          <span className="sr-only">Clear Recipe</span>
+          <span className="sr-only">{t("preview.clearRecipe")}</span>
         </button>
       </Tooltip>
     </div>

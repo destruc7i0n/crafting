@@ -1,5 +1,6 @@
 import { DownloadIcon } from "lucide-react";
 
+import { useI18n } from "@/hooks/use-i18n";
 import { useUIStore } from "@/stores/ui";
 
 type PreviewExportOptionsProps = {
@@ -13,12 +14,13 @@ export function PreviewExportOptions({
   isExporting,
   onDownloadPreview,
 }: PreviewExportOptionsProps) {
+  const { t } = useI18n();
   const previewExportOptions = useUIStore((state) => state.previewExportOptions);
   const setPreviewExportOptions = useUIStore((state) => state.setPreviewExportOptions);
 
   return (
     <div className="flex flex-col gap-2" onClick={(event) => event.stopPropagation()}>
-      <div className="text-muted-foreground px-1 text-xs font-medium">Preview Image Options</div>
+      <div className="text-muted-foreground px-1 text-xs font-medium">{t("preview.imageOptions")}</div>
 
       <label className="text-foreground hover:bg-accent flex cursor-pointer items-center gap-2 rounded-sm px-1 py-1 text-sm transition-colors select-none">
         <input
@@ -29,7 +31,7 @@ export function PreviewExportOptions({
             setPreviewExportOptions({ hideSingleItemCount: event.target.checked })
           }
         />
-        Hide output count of 1
+        {t("preview.hideCount")}
       </label>
 
       <div className="border-border border-t" />
@@ -41,10 +43,10 @@ export function PreviewExportOptions({
         disabled={isExporting}
       >
         <DownloadIcon size={13} className="text-muted-foreground shrink-0" />
-        <span>Download PNG</span>
+        <span>{t("preview.downloadPng")}</span>
         {canUseQuickExportShortcut && (
           <kbd className="border-border bg-muted text-muted-foreground ml-auto rounded border px-1 py-0.5 font-sans text-[11px] font-medium">
-            Shift+click
+            {t("preview.shiftClick")}
           </kbd>
         )}
       </button>

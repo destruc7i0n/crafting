@@ -20,6 +20,7 @@ import { cloneRecipe as cloneStoredRecipe } from "./utilities";
 
 type RecipeActions = {
   selectRecipe: (id: string) => void;
+  replaceRecipes: (recipes: Recipe[]) => void;
   createRecipe: () => void;
   cloneRecipe: (id: string) => void;
   deleteRecipe: (id: string) => void;
@@ -71,6 +72,13 @@ export const useRecipeStore = create<ImmerState>()(
             if (state.recipes.some((recipe) => recipe.id === id)) {
               state.selectedRecipeId = id;
             }
+          });
+        },
+        replaceRecipes: (recipes) => {
+          set((state) => {
+            const nextRecipes = recipes.length > 0 ? recipes : [createDefaultRecipe()];
+            state.recipes = nextRecipes;
+            state.selectedRecipeId = nextRecipes[0]!.id;
           });
         },
         createRecipe: () => {

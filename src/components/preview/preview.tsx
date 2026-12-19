@@ -16,6 +16,11 @@ import {
   StonecutterPreviewSurface,
 } from "./recipe-preview-surface";
 
+// The Minecraft recipe UI is designed on a 110% pixel scale. Keep that scale
+// local to the preview so the rest of the editor and exported images remain
+// independent of the browser zoom level.
+const PREVIEW_UI_SCALE = 1.1;
+
 export const Preview = memo(() => {
   const recipeType = useRecipeStore(selectCurrentRecipeType);
   const selection = useItemSelection();
@@ -70,8 +75,12 @@ function PreviewViewport({
     <div className="w-full min-w-0">
       <div className="scrollbar-app max-w-full overflow-x-auto">
         <div
-          className="group relative mx-auto max-w-full"
-          style={{ minWidth, width: preferredWidth }}
+          className="group relative mx-auto w-max"
+          style={{
+            minWidth,
+            width: preferredWidth,
+            zoom: PREVIEW_UI_SCALE,
+          }}
         >
           <div ref={previewRef}>{children}</div>
           {controls}

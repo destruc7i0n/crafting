@@ -2,6 +2,7 @@ import { ChevronDownIcon } from "lucide-react";
 
 import { Select } from "@/components/ui/select";
 import { MinecraftVersion } from "@/data/types";
+import { useI18n } from "@/hooks/use-i18n";
 import { cn } from "@/lib/utils";
 import { useRecipeStore } from "@/stores/recipe";
 import { selectCurrentRecipe, selectCurrentRecipeType } from "@/stores/recipe/selectors";
@@ -16,12 +17,13 @@ import {
 import { CheckboxField, Field, InputControl } from "./shared";
 
 const GroupField = () => {
+  const { t } = useI18n();
   const group = useRecipeStore((state) => selectCurrentRecipe(state)?.group ?? "");
   const setRecipeGroup = useRecipeStore((state) => state.setRecipeGroup);
 
   return (
     <Field
-      label="Group"
+      label={t("options.group")}
       htmlFor="recipe-group"
       tooltip="This groups related recipes together in the recipe book so they appear under the same entry."
     >
@@ -43,12 +45,13 @@ interface CategoryFieldProps {
 }
 
 const CategoryField = ({ categoryOptions }: CategoryFieldProps) => {
+  const { t } = useI18n();
   const category = useRecipeStore((state) => selectCurrentRecipe(state)?.category ?? "");
   const setRecipeCategory = useRecipeStore((state) => state.setRecipeCategory);
 
   return (
     <Field
-      label="Category"
+      label={t("options.category")}
       htmlFor="recipe-category"
       tooltip="Controls which recipe book category the recipe belongs to."
     >
@@ -58,7 +61,7 @@ const CategoryField = ({ categoryOptions }: CategoryFieldProps) => {
         onChange={(event) => setRecipeCategory(event.target.value)}
         className="border-input bg-background text-foreground hover:bg-accent focus:ring-ring h-9 rounded-md border px-2 py-1 pr-8 outline-hidden transition-colors focus:ring-2 focus:ring-inset"
       >
-        <option value="">Unset</option>
+        <option value="">{t("options.unset")}</option>
         {categoryOptions.map((option) => (
           <option key={option} value={option}>
             {option}
@@ -70,6 +73,7 @@ const CategoryField = ({ categoryOptions }: CategoryFieldProps) => {
 };
 
 const ShowNotificationField = () => {
+  const { t } = useI18n();
   const showNotification = useRecipeStore(
     (state) => selectCurrentRecipe(state)?.showNotification ?? true,
   );
@@ -77,7 +81,7 @@ const ShowNotificationField = () => {
 
   return (
     <CheckboxField
-      label="Show notification"
+      label={t("options.showNotification")}
       checked={showNotification}
       onCheckedChange={setRecipeShowNotification}
       tooltip="Determines if a notification is shown when unlocking the recipe. Defaults to true."
@@ -92,6 +96,7 @@ interface AdvancedOptionsProps {
 }
 
 export const AdvancedOptions = ({ open, onToggle }: AdvancedOptionsProps) => {
+  const { t } = useI18n();
   const recipeType = useRecipeStore(selectCurrentRecipeType);
   const minecraftVersion = useSettingsStore(selectMinecraftVersion);
   const shapeless = useRecipeStore(
@@ -116,7 +121,7 @@ export const AdvancedOptions = ({ open, onToggle }: AdvancedOptionsProps) => {
         onClick={onToggle}
       >
         <ChevronDownIcon size={10} className={cn("transition-transform", !open && "-rotate-90")} />
-        Advanced
+        {t("options.advanced")}
       </button>
 
       {open && (

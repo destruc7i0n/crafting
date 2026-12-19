@@ -2,6 +2,7 @@ import { useDeferredValue, useState } from "react";
 
 import { PlusIcon } from "lucide-react";
 
+import { useI18n } from "@/hooks/use-i18n";
 import { cn } from "@/lib/utils";
 import { useSettingsStore } from "@/stores/settings";
 import { selectMinecraftVersion } from "@/stores/settings/selectors";
@@ -11,6 +12,7 @@ import { supportsCustomTags, supportsItemTags } from "@/versioning";
 import { ItemsListContent } from "./items-list-content";
 
 export const ItemsList = () => {
+  const { t } = useI18n();
   const version = useSettingsStore(selectMinecraftVersion);
 
   const supportsTags = supportsItemTags(version);
@@ -65,7 +67,7 @@ export const ItemsList = () => {
         )}
         onClick={() => handleTabChange("items")}
       >
-        Items
+        {t("items.items")}
       </button>
       <button
         type="button"
@@ -75,7 +77,7 @@ export const ItemsList = () => {
         )}
         onClick={() => handleTabChange("tags")}
       >
-        Tags
+        {t("items.tags")}
       </button>
     </div>
   ) : null;
@@ -87,7 +89,7 @@ export const ItemsList = () => {
           <input
             type="search"
             className="border-input bg-background text-foreground placeholder:text-muted-foreground focus:ring-ring h-8 min-w-0 flex-1 rounded-md border px-2 text-sm outline-hidden transition-colors focus:ring-2 focus:ring-inset"
-            placeholder="Search..."
+            placeholder={t("items.search")}
             value={search}
             autoCapitalize="off"
             autoCorrect="off"
@@ -103,7 +105,7 @@ export const ItemsList = () => {
             type="button"
             className="border-border hover:bg-accent flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-md border transition-colors"
             onClick={handleCreateAction}
-            title={tab === "items" ? "Add custom item" : "New tag"}
+            title={tab === "items" ? t("items.addItem") : t("items.addTag")}
           >
             <PlusIcon size={14} />
           </button>
@@ -111,7 +113,7 @@ export const ItemsList = () => {
       </div>
 
       <div className="hidden items-center gap-2 md:flex">
-        {tabSwitcher ?? <span className="text-foreground text-sm font-medium">Items</span>}
+        {tabSwitcher ?? <span className="text-foreground text-sm font-medium">{t("items.items")}</span>}
 
         {!isCreating && showCreateButton && (
           <button
@@ -120,7 +122,7 @@ export const ItemsList = () => {
             onClick={handleCreateAction}
           >
             <PlusIcon size={14} />
-            {tab === "items" ? "Add Item" : "New Tag"}
+            {tab === "items" ? t("items.addItem") : t("items.addTag")}
           </button>
         )}
       </div>
@@ -129,7 +131,7 @@ export const ItemsList = () => {
         <input
           type="search"
           className="border-input bg-background text-foreground placeholder:text-muted-foreground hover:bg-accent focus:ring-ring hidden w-full rounded-md border px-3 py-2 text-sm leading-tight outline-hidden transition-colors focus:ring-2 focus:ring-inset md:block"
-          placeholder={tab === "tags" ? "Search Tags..." : "Search Items..."}
+          placeholder={tab === "tags" ? t("items.searchTags") : t("items.searchItems")}
           value={search}
           autoCapitalize="off"
           autoCorrect="off"

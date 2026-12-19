@@ -1,9 +1,13 @@
 import { ThemeToggle } from "@/components/layout/theme-toggle";
+import { useI18n } from "@/hooks/use-i18n";
 
 const currentYear = new Date().getFullYear();
 
-export const Footer = () => (
-  <footer className="bg-background text-muted-foreground mx-auto flex w-full max-w-screen-lg flex-col items-center justify-center gap-1 px-4 py-10 text-center text-sm">
+export const Footer = () => {
+  const { t } = useI18n();
+
+  return (
+    <footer className="bg-background text-muted-foreground mx-auto flex w-full max-w-screen-lg flex-col items-center justify-center gap-1 px-4 py-10 text-center text-sm">
     <p>
       Website by{" "}
       <a
@@ -48,6 +52,7 @@ export const Footer = () => (
       <ThemeToggle />
     </div>
     <p>The Minecraft item icons are copyright © 2009-{currentYear} Mojang Studios</p>
-    <p>This website is not affiliated with Mojang Studios or Microsoft</p>
+    <p>{t("footer.disclaimer")}</p>
   </footer>
-);
+  );
+};

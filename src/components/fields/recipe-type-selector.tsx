@@ -3,10 +3,11 @@ import { useLayoutEffect, useRef } from "react";
 import { ResourceIcon } from "@/components/item/resource-icon";
 import { RecipeType } from "@/data/types";
 import { trackRecipeTypeChange } from "@/lib/analytics";
+import { useI18n } from "@/hooks/use-i18n";
 import { cn } from "@/lib/utils";
+import { recipeTypeTranslationKeys } from "@/lib/i18n/recipe-types";
 import {
   getRecipeTypeIconItemId,
-  getRecipeTypeLabel,
   getSupportedRecipeTypesForVersion,
 } from "@/recipes/definitions";
 import { useRecipeStore } from "@/stores/recipe";
@@ -15,6 +16,7 @@ import { useSettingsStore } from "@/stores/settings";
 import { selectMinecraftVersion } from "@/stores/settings/selectors";
 
 export const RecipeTypeSelector = () => {
+  const { t } = useI18n();
   const minecraftVersion = useSettingsStore(selectMinecraftVersion);
   const recipeType = useRecipeStore(selectCurrentRecipeType);
   const setRecipeType = useRecipeStore((state) => state.setRecipeType);
@@ -74,7 +76,7 @@ export const RecipeTypeSelector = () => {
               className="pointer-events-none h-6 w-6"
               draggable={false}
             />
-            <span className="text-sm font-medium">{getRecipeTypeLabel(type)}</span>
+            <span className="text-sm font-medium">{t(recipeTypeTranslationKeys[type])}</span>
           </button>
         );
       })}
