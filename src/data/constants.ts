@@ -12,6 +12,7 @@ type Assert<T extends true> = T;
 type IsExact<A, B> = [A] extends [B] ? ([B] extends [A] ? true : false) : false;
 
 export const javaMinecraftVersions = [
+  MinecraftVersion.V264,
   MinecraftVersion.V263,
   MinecraftVersion.V262,
   MinecraftVersion.V261,

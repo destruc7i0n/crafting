@@ -10,6 +10,9 @@
     "minecraft:chipped_anvil",
     "minecraft:damaged_anvil"
   ],
+  "minecraft:armadillo_food": [
+    "minecraft:spider_eye"
+  ],
   "minecraft:arrows": [
     "minecraft:arrow",
     "minecraft:tipped_arrow",
@@ -23,7 +26,7 @@
     "minecraft:wooden_axe",
     "minecraft:iron_axe"
   ],
-  "minecraft:axolotl_tempt_items": [
+  "minecraft:axolotl_food": [
     "minecraft:tropical_fish_bucket"
   ],
   "minecraft:bamboo_blocks": [
@@ -72,6 +75,34 @@
     "minecraft:purple_bed",
     "minecraft:white_bed",
     "minecraft:yellow_bed"
+  ],
+  "minecraft:bee_food": [
+    "minecraft:dandelion",
+    "minecraft:poppy",
+    "minecraft:blue_orchid",
+    "minecraft:allium",
+    "minecraft:azure_bluet",
+    "minecraft:red_tulip",
+    "minecraft:orange_tulip",
+    "minecraft:white_tulip",
+    "minecraft:pink_tulip",
+    "minecraft:oxeye_daisy",
+    "minecraft:cornflower",
+    "minecraft:lily_of_the_valley",
+    "minecraft:wither_rose",
+    "minecraft:torchflower",
+    "minecraft:sunflower",
+    "minecraft:lilac",
+    "minecraft:peony",
+    "minecraft:rose_bush",
+    "minecraft:pitcher_plant",
+    "minecraft:flowering_azalea_leaves",
+    "minecraft:flowering_azalea",
+    "minecraft:mangrove_propagule",
+    "minecraft:cherry_leaves",
+    "minecraft:pink_petals",
+    "minecraft:chorus_flower",
+    "minecraft:spore_blossom"
   ],
   "minecraft:birch_logs": [
     "minecraft:birch_log",
@@ -154,6 +185,9 @@
     "minecraft:stone_button",
     "minecraft:polished_blackstone_button"
   ],
+  "minecraft:camel_food": [
+    "minecraft:cactus"
+  ],
   "minecraft:candles": [
     "minecraft:candle",
     "minecraft:white_candle",
@@ -173,11 +207,23 @@
     "minecraft:red_candle",
     "minecraft:black_candle"
   ],
+  "minecraft:cat_food": [
+    "minecraft:cod",
+    "minecraft:salmon"
+  ],
   "minecraft:cherry_logs": [
     "minecraft:cherry_log",
     "minecraft:cherry_wood",
     "minecraft:stripped_cherry_log",
     "minecraft:stripped_cherry_wood"
+  ],
+  "minecraft:chest_armor": [
+    "minecraft:leather_chestplate",
+    "minecraft:chainmail_chestplate",
+    "minecraft:golden_chestplate",
+    "minecraft:iron_chestplate",
+    "minecraft:diamond_chestplate",
+    "minecraft:netherite_chestplate"
   ],
   "minecraft:chest_boats": [
     "minecraft:oak_chest_boat",
@@ -189,6 +235,14 @@
     "minecraft:mangrove_chest_boat",
     "minecraft:bamboo_chest_raft",
     "minecraft:cherry_chest_boat"
+  ],
+  "minecraft:chicken_food": [
+    "minecraft:wheat_seeds",
+    "minecraft:melon_seeds",
+    "minecraft:pumpkin_seeds",
+    "minecraft:beetroot_seeds",
+    "minecraft:torchflower_seeds",
+    "minecraft:pitcher_pod"
   ],
   "minecraft:cluster_max_harvestables": [
     "minecraft:diamond_pickaxe",
@@ -267,6 +321,9 @@
   "minecraft:copper_ores": [
     "minecraft:copper_ore",
     "minecraft:deepslate_copper_ore"
+  ],
+  "minecraft:cow_food": [
+    "minecraft:wheat"
   ],
   "minecraft:creeper_drop_music_discs": [
     "minecraft:music_disc_13",
@@ -406,9 +463,367 @@
     "minecraft:cherry_door",
     "minecraft:iron_door"
   ],
+  "minecraft:dyeable": [
+    "minecraft:leather_helmet",
+    "minecraft:leather_chestplate",
+    "minecraft:leather_leggings",
+    "minecraft:leather_boots",
+    "minecraft:leather_horse_armor",
+    "minecraft:wolf_armor"
+  ],
   "minecraft:emerald_ores": [
     "minecraft:emerald_ore",
     "minecraft:deepslate_emerald_ore"
+  ],
+  "minecraft:enchantable/armor": [
+    "minecraft:leather_boots",
+    "minecraft:chainmail_boots",
+    "minecraft:golden_boots",
+    "minecraft:iron_boots",
+    "minecraft:diamond_boots",
+    "minecraft:netherite_boots",
+    "minecraft:leather_leggings",
+    "minecraft:chainmail_leggings",
+    "minecraft:golden_leggings",
+    "minecraft:iron_leggings",
+    "minecraft:diamond_leggings",
+    "minecraft:netherite_leggings",
+    "minecraft:leather_chestplate",
+    "minecraft:chainmail_chestplate",
+    "minecraft:golden_chestplate",
+    "minecraft:iron_chestplate",
+    "minecraft:diamond_chestplate",
+    "minecraft:netherite_chestplate",
+    "minecraft:leather_helmet",
+    "minecraft:chainmail_helmet",
+    "minecraft:golden_helmet",
+    "minecraft:iron_helmet",
+    "minecraft:diamond_helmet",
+    "minecraft:netherite_helmet",
+    "minecraft:turtle_helmet"
+  ],
+  "minecraft:enchantable/bow": [
+    "minecraft:bow"
+  ],
+  "minecraft:enchantable/chest_armor": [
+    "minecraft:leather_chestplate",
+    "minecraft:chainmail_chestplate",
+    "minecraft:golden_chestplate",
+    "minecraft:iron_chestplate",
+    "minecraft:diamond_chestplate",
+    "minecraft:netherite_chestplate"
+  ],
+  "minecraft:enchantable/crossbow": [
+    "minecraft:crossbow"
+  ],
+  "minecraft:enchantable/durability": [
+    "minecraft:leather_boots",
+    "minecraft:chainmail_boots",
+    "minecraft:golden_boots",
+    "minecraft:iron_boots",
+    "minecraft:diamond_boots",
+    "minecraft:netherite_boots",
+    "minecraft:leather_leggings",
+    "minecraft:chainmail_leggings",
+    "minecraft:golden_leggings",
+    "minecraft:iron_leggings",
+    "minecraft:diamond_leggings",
+    "minecraft:netherite_leggings",
+    "minecraft:leather_chestplate",
+    "minecraft:chainmail_chestplate",
+    "minecraft:golden_chestplate",
+    "minecraft:iron_chestplate",
+    "minecraft:diamond_chestplate",
+    "minecraft:netherite_chestplate",
+    "minecraft:leather_helmet",
+    "minecraft:chainmail_helmet",
+    "minecraft:golden_helmet",
+    "minecraft:iron_helmet",
+    "minecraft:diamond_helmet",
+    "minecraft:netherite_helmet",
+    "minecraft:turtle_helmet",
+    "minecraft:elytra",
+    "minecraft:shield",
+    "minecraft:diamond_sword",
+    "minecraft:stone_sword",
+    "minecraft:golden_sword",
+    "minecraft:netherite_sword",
+    "minecraft:wooden_sword",
+    "minecraft:iron_sword",
+    "minecraft:diamond_axe",
+    "minecraft:stone_axe",
+    "minecraft:golden_axe",
+    "minecraft:netherite_axe",
+    "minecraft:wooden_axe",
+    "minecraft:iron_axe",
+    "minecraft:diamond_pickaxe",
+    "minecraft:stone_pickaxe",
+    "minecraft:golden_pickaxe",
+    "minecraft:netherite_pickaxe",
+    "minecraft:wooden_pickaxe",
+    "minecraft:iron_pickaxe",
+    "minecraft:diamond_shovel",
+    "minecraft:stone_shovel",
+    "minecraft:golden_shovel",
+    "minecraft:netherite_shovel",
+    "minecraft:wooden_shovel",
+    "minecraft:iron_shovel",
+    "minecraft:diamond_hoe",
+    "minecraft:stone_hoe",
+    "minecraft:golden_hoe",
+    "minecraft:netherite_hoe",
+    "minecraft:wooden_hoe",
+    "minecraft:iron_hoe",
+    "minecraft:bow",
+    "minecraft:crossbow",
+    "minecraft:trident",
+    "minecraft:flint_and_steel",
+    "minecraft:shears",
+    "minecraft:brush",
+    "minecraft:fishing_rod",
+    "minecraft:carrot_on_a_stick",
+    "minecraft:warped_fungus_on_a_stick"
+  ],
+  "minecraft:enchantable/equippable": [
+    "minecraft:leather_boots",
+    "minecraft:chainmail_boots",
+    "minecraft:golden_boots",
+    "minecraft:iron_boots",
+    "minecraft:diamond_boots",
+    "minecraft:netherite_boots",
+    "minecraft:leather_leggings",
+    "minecraft:chainmail_leggings",
+    "minecraft:golden_leggings",
+    "minecraft:iron_leggings",
+    "minecraft:diamond_leggings",
+    "minecraft:netherite_leggings",
+    "minecraft:leather_chestplate",
+    "minecraft:chainmail_chestplate",
+    "minecraft:golden_chestplate",
+    "minecraft:iron_chestplate",
+    "minecraft:diamond_chestplate",
+    "minecraft:netherite_chestplate",
+    "minecraft:leather_helmet",
+    "minecraft:chainmail_helmet",
+    "minecraft:golden_helmet",
+    "minecraft:iron_helmet",
+    "minecraft:diamond_helmet",
+    "minecraft:netherite_helmet",
+    "minecraft:turtle_helmet",
+    "minecraft:elytra",
+    "minecraft:player_head",
+    "minecraft:creeper_head",
+    "minecraft:zombie_head",
+    "minecraft:skeleton_skull",
+    "minecraft:wither_skeleton_skull",
+    "minecraft:dragon_head",
+    "minecraft:piglin_head",
+    "minecraft:carved_pumpkin"
+  ],
+  "minecraft:enchantable/fire_aspect": [
+    "minecraft:diamond_sword",
+    "minecraft:stone_sword",
+    "minecraft:golden_sword",
+    "minecraft:netherite_sword",
+    "minecraft:wooden_sword",
+    "minecraft:iron_sword"
+  ],
+  "minecraft:enchantable/fishing": [
+    "minecraft:fishing_rod"
+  ],
+  "minecraft:enchantable/foot_armor": [
+    "minecraft:leather_boots",
+    "minecraft:chainmail_boots",
+    "minecraft:golden_boots",
+    "minecraft:iron_boots",
+    "minecraft:diamond_boots",
+    "minecraft:netherite_boots"
+  ],
+  "minecraft:enchantable/head_armor": [
+    "minecraft:leather_helmet",
+    "minecraft:chainmail_helmet",
+    "minecraft:golden_helmet",
+    "minecraft:iron_helmet",
+    "minecraft:diamond_helmet",
+    "minecraft:netherite_helmet",
+    "minecraft:turtle_helmet"
+  ],
+  "minecraft:enchantable/leg_armor": [
+    "minecraft:leather_leggings",
+    "minecraft:chainmail_leggings",
+    "minecraft:golden_leggings",
+    "minecraft:iron_leggings",
+    "minecraft:diamond_leggings",
+    "minecraft:netherite_leggings"
+  ],
+  "minecraft:enchantable/mining": [
+    "minecraft:diamond_axe",
+    "minecraft:stone_axe",
+    "minecraft:golden_axe",
+    "minecraft:netherite_axe",
+    "minecraft:wooden_axe",
+    "minecraft:iron_axe",
+    "minecraft:diamond_pickaxe",
+    "minecraft:stone_pickaxe",
+    "minecraft:golden_pickaxe",
+    "minecraft:netherite_pickaxe",
+    "minecraft:wooden_pickaxe",
+    "minecraft:iron_pickaxe",
+    "minecraft:diamond_shovel",
+    "minecraft:stone_shovel",
+    "minecraft:golden_shovel",
+    "minecraft:netherite_shovel",
+    "minecraft:wooden_shovel",
+    "minecraft:iron_shovel",
+    "minecraft:diamond_hoe",
+    "minecraft:stone_hoe",
+    "minecraft:golden_hoe",
+    "minecraft:netherite_hoe",
+    "minecraft:wooden_hoe",
+    "minecraft:iron_hoe",
+    "minecraft:shears"
+  ],
+  "minecraft:enchantable/mining_loot": [
+    "minecraft:diamond_axe",
+    "minecraft:stone_axe",
+    "minecraft:golden_axe",
+    "minecraft:netherite_axe",
+    "minecraft:wooden_axe",
+    "minecraft:iron_axe",
+    "minecraft:diamond_pickaxe",
+    "minecraft:stone_pickaxe",
+    "minecraft:golden_pickaxe",
+    "minecraft:netherite_pickaxe",
+    "minecraft:wooden_pickaxe",
+    "minecraft:iron_pickaxe",
+    "minecraft:diamond_shovel",
+    "minecraft:stone_shovel",
+    "minecraft:golden_shovel",
+    "minecraft:netherite_shovel",
+    "minecraft:wooden_shovel",
+    "minecraft:iron_shovel",
+    "minecraft:diamond_hoe",
+    "minecraft:stone_hoe",
+    "minecraft:golden_hoe",
+    "minecraft:netherite_hoe",
+    "minecraft:wooden_hoe",
+    "minecraft:iron_hoe"
+  ],
+  "minecraft:enchantable/sharp_weapon": [
+    "minecraft:diamond_sword",
+    "minecraft:stone_sword",
+    "minecraft:golden_sword",
+    "minecraft:netherite_sword",
+    "minecraft:wooden_sword",
+    "minecraft:iron_sword",
+    "minecraft:diamond_axe",
+    "minecraft:stone_axe",
+    "minecraft:golden_axe",
+    "minecraft:netherite_axe",
+    "minecraft:wooden_axe",
+    "minecraft:iron_axe"
+  ],
+  "minecraft:enchantable/sword": [
+    "minecraft:diamond_sword",
+    "minecraft:stone_sword",
+    "minecraft:golden_sword",
+    "minecraft:netherite_sword",
+    "minecraft:wooden_sword",
+    "minecraft:iron_sword"
+  ],
+  "minecraft:enchantable/trident": [
+    "minecraft:trident"
+  ],
+  "minecraft:enchantable/vanishing": [
+    "minecraft:leather_boots",
+    "minecraft:chainmail_boots",
+    "minecraft:golden_boots",
+    "minecraft:iron_boots",
+    "minecraft:diamond_boots",
+    "minecraft:netherite_boots",
+    "minecraft:leather_leggings",
+    "minecraft:chainmail_leggings",
+    "minecraft:golden_leggings",
+    "minecraft:iron_leggings",
+    "minecraft:diamond_leggings",
+    "minecraft:netherite_leggings",
+    "minecraft:leather_chestplate",
+    "minecraft:chainmail_chestplate",
+    "minecraft:golden_chestplate",
+    "minecraft:iron_chestplate",
+    "minecraft:diamond_chestplate",
+    "minecraft:netherite_chestplate",
+    "minecraft:leather_helmet",
+    "minecraft:chainmail_helmet",
+    "minecraft:golden_helmet",
+    "minecraft:iron_helmet",
+    "minecraft:diamond_helmet",
+    "minecraft:netherite_helmet",
+    "minecraft:turtle_helmet",
+    "minecraft:elytra",
+    "minecraft:shield",
+    "minecraft:diamond_sword",
+    "minecraft:stone_sword",
+    "minecraft:golden_sword",
+    "minecraft:netherite_sword",
+    "minecraft:wooden_sword",
+    "minecraft:iron_sword",
+    "minecraft:diamond_axe",
+    "minecraft:stone_axe",
+    "minecraft:golden_axe",
+    "minecraft:netherite_axe",
+    "minecraft:wooden_axe",
+    "minecraft:iron_axe",
+    "minecraft:diamond_pickaxe",
+    "minecraft:stone_pickaxe",
+    "minecraft:golden_pickaxe",
+    "minecraft:netherite_pickaxe",
+    "minecraft:wooden_pickaxe",
+    "minecraft:iron_pickaxe",
+    "minecraft:diamond_shovel",
+    "minecraft:stone_shovel",
+    "minecraft:golden_shovel",
+    "minecraft:netherite_shovel",
+    "minecraft:wooden_shovel",
+    "minecraft:iron_shovel",
+    "minecraft:diamond_hoe",
+    "minecraft:stone_hoe",
+    "minecraft:golden_hoe",
+    "minecraft:netherite_hoe",
+    "minecraft:wooden_hoe",
+    "minecraft:iron_hoe",
+    "minecraft:bow",
+    "minecraft:crossbow",
+    "minecraft:trident",
+    "minecraft:flint_and_steel",
+    "minecraft:shears",
+    "minecraft:brush",
+    "minecraft:fishing_rod",
+    "minecraft:carrot_on_a_stick",
+    "minecraft:warped_fungus_on_a_stick",
+    "minecraft:compass",
+    "minecraft:carved_pumpkin",
+    "minecraft:player_head",
+    "minecraft:creeper_head",
+    "minecraft:zombie_head",
+    "minecraft:skeleton_skull",
+    "minecraft:wither_skeleton_skull",
+    "minecraft:dragon_head",
+    "minecraft:piglin_head"
+  ],
+  "minecraft:enchantable/weapon": [
+    "minecraft:diamond_sword",
+    "minecraft:stone_sword",
+    "minecraft:golden_sword",
+    "minecraft:netherite_sword",
+    "minecraft:wooden_sword",
+    "minecraft:iron_sword",
+    "minecraft:diamond_axe",
+    "minecraft:stone_axe",
+    "minecraft:golden_axe",
+    "minecraft:netherite_axe",
+    "minecraft:wooden_axe",
+    "minecraft:iron_axe"
   ],
   "minecraft:fence_gates": [
     "minecraft:acacia_fence_gate",
@@ -469,7 +884,17 @@
     "minecraft:flowering_azalea",
     "minecraft:mangrove_propagule",
     "minecraft:cherry_leaves",
-    "minecraft:pink_petals"
+    "minecraft:pink_petals",
+    "minecraft:chorus_flower",
+    "minecraft:spore_blossom"
+  ],
+  "minecraft:foot_armor": [
+    "minecraft:leather_boots",
+    "minecraft:chainmail_boots",
+    "minecraft:golden_boots",
+    "minecraft:iron_boots",
+    "minecraft:diamond_boots",
+    "minecraft:netherite_boots"
   ],
   "minecraft:fox_food": [
     "minecraft:sweet_berries",
@@ -481,6 +906,12 @@
     "minecraft:leather_chestplate",
     "minecraft:leather_helmet",
     "minecraft:leather_horse_armor"
+  ],
+  "minecraft:frog_food": [
+    "minecraft:slime_ball"
+  ],
+  "minecraft:goat_food": [
+    "minecraft:wheat"
   ],
   "minecraft:gold_ores": [
     "minecraft:gold_ore",
@@ -500,6 +931,15 @@
     "minecraft:mangrove_hanging_sign",
     "minecraft:bamboo_hanging_sign"
   ],
+  "minecraft:head_armor": [
+    "minecraft:leather_helmet",
+    "minecraft:chainmail_helmet",
+    "minecraft:golden_helmet",
+    "minecraft:iron_helmet",
+    "minecraft:diamond_helmet",
+    "minecraft:netherite_helmet",
+    "minecraft:turtle_helmet"
+  ],
   "minecraft:hoes": [
     "minecraft:diamond_hoe",
     "minecraft:stone_hoe",
@@ -507,6 +947,23 @@
     "minecraft:netherite_hoe",
     "minecraft:wooden_hoe",
     "minecraft:iron_hoe"
+  ],
+  "minecraft:hoglin_food": [
+    "minecraft:crimson_fungus"
+  ],
+  "minecraft:horse_food": [
+    "minecraft:wheat",
+    "minecraft:sugar",
+    "minecraft:hay_block",
+    "minecraft:apple",
+    "minecraft:golden_carrot",
+    "minecraft:golden_apple",
+    "minecraft:enchanted_golden_apple"
+  ],
+  "minecraft:horse_tempt_items": [
+    "minecraft:golden_carrot",
+    "minecraft:golden_apple",
+    "minecraft:enchanted_golden_apple"
   ],
   "minecraft:ignored_by_piglin_babies": [
     "minecraft:leather"
@@ -540,6 +997,21 @@
   "minecraft:lectern_books": [
     "minecraft:written_book",
     "minecraft:writable_book"
+  ],
+  "minecraft:leg_armor": [
+    "minecraft:leather_leggings",
+    "minecraft:chainmail_leggings",
+    "minecraft:golden_leggings",
+    "minecraft:iron_leggings",
+    "minecraft:diamond_leggings",
+    "minecraft:netherite_leggings"
+  ],
+  "minecraft:llama_food": [
+    "minecraft:wheat",
+    "minecraft:hay_block"
+  ],
+  "minecraft:llama_tempt_items": [
+    "minecraft:hay_block"
   ],
   "minecraft:logs": [
     "minecraft:dark_oak_log",
@@ -623,6 +1095,19 @@
     "minecraft:stripped_mangrove_log",
     "minecraft:stripped_mangrove_wood"
   ],
+  "minecraft:meat": [
+    "minecraft:beef",
+    "minecraft:chicken",
+    "minecraft:cooked_beef",
+    "minecraft:cooked_chicken",
+    "minecraft:cooked_mutton",
+    "minecraft:cooked_porkchop",
+    "minecraft:cooked_rabbit",
+    "minecraft:mutton",
+    "minecraft:porkchop",
+    "minecraft:rabbit",
+    "minecraft:rotten_flesh"
+  ],
   "minecraft:music_discs": [
     "minecraft:music_disc_13",
     "minecraft:music_disc_cat",
@@ -688,6 +1173,24 @@
     "minecraft:stripped_oak_log",
     "minecraft:stripped_oak_wood"
   ],
+  "minecraft:ocelot_food": [
+    "minecraft:cod",
+    "minecraft:salmon"
+  ],
+  "minecraft:panda_food": [
+    "minecraft:bamboo"
+  ],
+  "minecraft:parrot_food": [
+    "minecraft:wheat_seeds",
+    "minecraft:melon_seeds",
+    "minecraft:pumpkin_seeds",
+    "minecraft:beetroot_seeds",
+    "minecraft:torchflower_seeds",
+    "minecraft:pitcher_pod"
+  ],
+  "minecraft:parrot_poisonous_food": [
+    "minecraft:cookie"
+  ],
   "minecraft:pickaxes": [
     "minecraft:diamond_pickaxe",
     "minecraft:stone_pickaxe",
@@ -695,6 +1198,11 @@
     "minecraft:netherite_pickaxe",
     "minecraft:wooden_pickaxe",
     "minecraft:iron_pickaxe"
+  ],
+  "minecraft:pig_food": [
+    "minecraft:carrot",
+    "minecraft:potato",
+    "minecraft:beetroot"
   ],
   "minecraft:piglin_food": [
     "minecraft:porkchop",
@@ -745,6 +1253,11 @@
     "minecraft:bamboo_planks",
     "minecraft:cherry_planks"
   ],
+  "minecraft:rabbit_food": [
+    "minecraft:carrot",
+    "minecraft:golden_carrot",
+    "minecraft:dandelion"
+  ],
   "minecraft:rails": [
     "minecraft:rail",
     "minecraft:powered_rail",
@@ -772,6 +1285,9 @@
     "minecraft:mangrove_propagule",
     "minecraft:cherry_sapling"
   ],
+  "minecraft:sheep_food": [
+    "minecraft:wheat"
+  ],
   "minecraft:shovels": [
     "minecraft:diamond_shovel",
     "minecraft:stone_shovel",
@@ -792,6 +1308,15 @@
     "minecraft:mangrove_sign",
     "minecraft:bamboo_sign",
     "minecraft:cherry_sign"
+  ],
+  "minecraft:skulls": [
+    "minecraft:player_head",
+    "minecraft:creeper_head",
+    "minecraft:zombie_head",
+    "minecraft:skeleton_skull",
+    "minecraft:wither_skeleton_skull",
+    "minecraft:dragon_head",
+    "minecraft:piglin_head"
   ],
   "minecraft:slabs": [
     "minecraft:oak_slab",
@@ -960,6 +1485,13 @@
     "minecraft:blackstone",
     "minecraft:cobbled_deepslate"
   ],
+  "minecraft:strider_food": [
+    "minecraft:warped_fungus"
+  ],
+  "minecraft:strider_tempt_items": [
+    "minecraft:warped_fungus",
+    "minecraft:warped_fungus_on_a_stick"
+  ],
   "minecraft:swords": [
     "minecraft:diamond_sword",
     "minecraft:stone_sword",
@@ -993,39 +1525,6 @@
     "minecraft:green_terracotta",
     "minecraft:red_terracotta",
     "minecraft:black_terracotta"
-  ],
-  "minecraft:tools": [
-    "minecraft:diamond_sword",
-    "minecraft:stone_sword",
-    "minecraft:golden_sword",
-    "minecraft:netherite_sword",
-    "minecraft:wooden_sword",
-    "minecraft:iron_sword",
-    "minecraft:diamond_axe",
-    "minecraft:stone_axe",
-    "minecraft:golden_axe",
-    "minecraft:netherite_axe",
-    "minecraft:wooden_axe",
-    "minecraft:iron_axe",
-    "minecraft:diamond_pickaxe",
-    "minecraft:stone_pickaxe",
-    "minecraft:golden_pickaxe",
-    "minecraft:netherite_pickaxe",
-    "minecraft:wooden_pickaxe",
-    "minecraft:iron_pickaxe",
-    "minecraft:diamond_shovel",
-    "minecraft:stone_shovel",
-    "minecraft:golden_shovel",
-    "minecraft:netherite_shovel",
-    "minecraft:wooden_shovel",
-    "minecraft:iron_shovel",
-    "minecraft:diamond_hoe",
-    "minecraft:stone_hoe",
-    "minecraft:golden_hoe",
-    "minecraft:netherite_hoe",
-    "minecraft:wooden_hoe",
-    "minecraft:iron_hoe",
-    "minecraft:trident"
   ],
   "minecraft:trapdoors": [
     "minecraft:acacia_trapdoor",
@@ -1072,31 +1571,34 @@
     "minecraft:host_armor_trim_smithing_template"
   ],
   "minecraft:trimmable_armor": [
-    "minecraft:netherite_helmet",
-    "minecraft:netherite_chestplate",
-    "minecraft:netherite_leggings",
-    "minecraft:netherite_boots",
-    "minecraft:diamond_helmet",
-    "minecraft:diamond_chestplate",
-    "minecraft:diamond_leggings",
-    "minecraft:diamond_boots",
-    "minecraft:golden_helmet",
-    "minecraft:golden_chestplate",
-    "minecraft:golden_leggings",
-    "minecraft:golden_boots",
-    "minecraft:iron_helmet",
-    "minecraft:iron_chestplate",
-    "minecraft:iron_leggings",
-    "minecraft:iron_boots",
-    "minecraft:chainmail_helmet",
-    "minecraft:chainmail_chestplate",
-    "minecraft:chainmail_leggings",
-    "minecraft:chainmail_boots",
-    "minecraft:leather_helmet",
-    "minecraft:leather_chestplate",
-    "minecraft:leather_leggings",
     "minecraft:leather_boots",
+    "minecraft:chainmail_boots",
+    "minecraft:golden_boots",
+    "minecraft:iron_boots",
+    "minecraft:diamond_boots",
+    "minecraft:netherite_boots",
+    "minecraft:leather_leggings",
+    "minecraft:chainmail_leggings",
+    "minecraft:golden_leggings",
+    "minecraft:iron_leggings",
+    "minecraft:diamond_leggings",
+    "minecraft:netherite_leggings",
+    "minecraft:leather_chestplate",
+    "minecraft:chainmail_chestplate",
+    "minecraft:golden_chestplate",
+    "minecraft:iron_chestplate",
+    "minecraft:diamond_chestplate",
+    "minecraft:netherite_chestplate",
+    "minecraft:leather_helmet",
+    "minecraft:chainmail_helmet",
+    "minecraft:golden_helmet",
+    "minecraft:iron_helmet",
+    "minecraft:diamond_helmet",
+    "minecraft:netherite_helmet",
     "minecraft:turtle_helmet"
+  ],
+  "minecraft:turtle_food": [
+    "minecraft:seagrass"
   ],
   "minecraft:villager_plantable_seeds": [
     "minecraft:wheat_seeds",
@@ -1139,6 +1641,19 @@
   "minecraft:wart_blocks": [
     "minecraft:nether_wart_block",
     "minecraft:warped_wart_block"
+  ],
+  "minecraft:wolf_food": [
+    "minecraft:beef",
+    "minecraft:chicken",
+    "minecraft:cooked_beef",
+    "minecraft:cooked_chicken",
+    "minecraft:cooked_mutton",
+    "minecraft:cooked_porkchop",
+    "minecraft:cooked_rabbit",
+    "minecraft:mutton",
+    "minecraft:porkchop",
+    "minecraft:rabbit",
+    "minecraft:rotten_flesh"
   ],
   "minecraft:wooden_buttons": [
     "minecraft:oak_button",

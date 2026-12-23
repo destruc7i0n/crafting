@@ -66,7 +66,7 @@ export const recipeTypeAvailability = {
   [RecipeType.Stonecutter]: { minVersion: MinecraftVersion.V114 },
   [RecipeType.Smithing]: {
     minVersion: MinecraftVersion.V116,
-    maxVersion: MinecraftVersion.V118,
+    maxVersion: MinecraftVersion.V119,
   },
   [RecipeType.SmithingTransform]: { minVersion: MinecraftVersion.V119 },
   [RecipeType.SmithingTrim]: { minVersion: MinecraftVersion.V119 },
@@ -171,6 +171,7 @@ const minecraftVersionLabels = {
   [MinecraftVersion.V261]: "Java 26.1",
   [MinecraftVersion.V262]: "Java 26.2",
   [MinecraftVersion.V263]: "Java 26.3",
+  [MinecraftVersion.V264]: "Java 26.4",
 } as const satisfies Record<MinecraftVersion, string>;
 
 export const getMinecraftVersionLabel = (version: MinecraftVersion): string =>
@@ -269,6 +270,11 @@ export const javaPackMetadata = {
   },
   [MinecraftVersion.V263]: {
     packFormat: [121, 0],
+    recipeDir: "recipe",
+    tagDir: "tags/item",
+  },
+  [MinecraftVersion.V264]: {
+    packFormat: [129, 0],
     recipeDir: "recipe",
     tagDir: "tags/item",
   },

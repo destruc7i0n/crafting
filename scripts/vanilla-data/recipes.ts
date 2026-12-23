@@ -11,7 +11,7 @@ import type {
   GeneratedRecipeCatalogManifest,
 } from "@/recipes/catalog/types";
 
-import { exportMcmetaTree } from "./mcmeta-repo";
+import { exportMcmetaTree, getMcmetaVersion } from "./mcmeta-repo";
 import { buildRecipeCatalogEntry } from "./recipe-handlers";
 
 type RecipeCatalogSortEntry = { id: string; entry: GeneratedRecipeCatalogEntry };
@@ -63,7 +63,7 @@ async function generateJavaRecipeCatalog(
   version: Exclude<MinecraftVersion, MinecraftVersion.Bedrock>,
 ): Promise<void> {
   const metadata = getJavaPackMetadata(version);
-  const ref = `${version}-data-json`;
+  const ref = `${getMcmetaVersion(version)}-data-json`;
   const prefix = `data/minecraft/${metadata.recipeDir}/`;
   const treeDir = await exportMcmetaTree(gitDir, ref, prefix);
 

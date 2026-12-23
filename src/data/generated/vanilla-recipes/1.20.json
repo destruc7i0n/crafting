@@ -28845,23 +28845,23 @@
       },
       "crafting.4": {
         "kind": "item",
-        "id": "minecraft:scute"
+        "id": "minecraft:turtle_scute"
       },
       "crafting.5": {
         "kind": "item",
-        "id": "minecraft:scute"
+        "id": "minecraft:turtle_scute"
       },
       "crafting.6": {
         "kind": "item",
-        "id": "minecraft:scute"
+        "id": "minecraft:turtle_scute"
       },
       "crafting.7": {
         "kind": "item",
-        "id": "minecraft:scute"
+        "id": "minecraft:turtle_scute"
       },
       "crafting.9": {
         "kind": "item",
-        "id": "minecraft:scute"
+        "id": "minecraft:turtle_scute"
       }
     }
   },
@@ -30832,6 +30832,39 @@
       "crafting.9": {
         "kind": "item",
         "id": "minecraft:diamond"
+      }
+    }
+  },
+  {
+    "recipeType": "crafting",
+    "slots": {
+      "crafting.result": {
+        "kind": "item",
+        "id": "minecraft:wolf_armor"
+      },
+      "crafting.1": {
+        "kind": "item",
+        "id": "minecraft:armadillo_scute"
+      },
+      "crafting.4": {
+        "kind": "item",
+        "id": "minecraft:armadillo_scute"
+      },
+      "crafting.5": {
+        "kind": "item",
+        "id": "minecraft:armadillo_scute"
+      },
+      "crafting.6": {
+        "kind": "item",
+        "id": "minecraft:armadillo_scute"
+      },
+      "crafting.7": {
+        "kind": "item",
+        "id": "minecraft:armadillo_scute"
+      },
+      "crafting.9": {
+        "kind": "item",
+        "id": "minecraft:armadillo_scute"
       }
     }
   },

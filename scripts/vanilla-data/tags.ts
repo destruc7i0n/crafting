@@ -5,7 +5,7 @@ import { javaMinecraftVersions } from "@/data/constants";
 import { MinecraftVersion } from "@/data/types";
 import { type TagGraph, resolveTagGraph, toTagRef } from "@/lib/tags";
 
-import { getSummaryCommitForVersion, tryReadMcmetaJson } from "./mcmeta-repo";
+import { getMcmetaVersion, getSummaryCommitForVersion, tryReadMcmetaJson } from "./mcmeta-repo";
 
 const repoRoot = path.resolve(import.meta.dirname, "../..");
 const outputDir = path.join(repoRoot, "src/data/generated/vanilla-tags");
@@ -31,7 +31,7 @@ export async function generateJavaVanillaTags(gitDir: string): Promise<Minecraft
         `Checking Java vanilla item tags for ${version} (${index + 1}/${javaMinecraftVersions.length})`,
       );
 
-      const sha = await getSummaryCommitForVersion(gitDir, version);
+      const sha = await getSummaryCommitForVersion(gitDir, getMcmetaVersion(version));
       if (!sha) {
         console.log(`Skipping Java vanilla item tags for ${version}: no mcmeta summary commit`);
         return null;

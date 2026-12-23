@@ -181,10 +181,6 @@
     "minecraft:peony",
     "minecraft:rose_bush"
   ],
-  "minecraft:furnace_materials": [
-    "minecraft:cobblestone",
-    "minecraft:blackstone"
-  ],
   "minecraft:gold_ores": [
     "minecraft:gold_ore",
     "minecraft:nether_gold_ore"
@@ -495,6 +491,10 @@
     "minecraft:mossy_stone_bricks",
     "minecraft:cracked_stone_bricks",
     "minecraft:chiseled_stone_bricks"
+  ],
+  "minecraft:stone_crafting_materials": [
+    "minecraft:cobblestone",
+    "minecraft:blackstone"
   ],
   "minecraft:stone_tool_materials": [
     "minecraft:cobblestone",
