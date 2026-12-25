@@ -6,6 +6,7 @@ import { CyclingItemPreview } from "@/components/item/cycling-item-preview";
 import { ItemPreview } from "@/components/item/item-preview";
 import { getFullId, identifierUniqueKey } from "@/data/models/identifier/utilities";
 import { Item, TagItem } from "@/data/models/types";
+import { useI18n } from "@/hooks/use-i18n";
 import { getTagLabel } from "@/lib/tags";
 import { cn } from "@/lib/utils";
 
@@ -31,6 +32,7 @@ export const ValueList = ({
   onSearchChange: (value: string) => void;
   onAdd: (value: ValueOption) => void;
 }) => {
+  const { t } = useI18n();
   const scrollRef = useRef<HTMLDivElement>(null);
 
   const virtualizer = useVirtualizer({
@@ -42,7 +44,7 @@ export const ValueList = ({
 
   return (
     <div className="flex flex-col gap-2">
-      <span className="text-foreground text-xs font-medium">Add values</span>
+      <span className="text-foreground text-xs font-medium">{t("items.addValues")}</span>
 
       <input
         type="search"
@@ -51,7 +53,7 @@ export const ValueList = ({
         autoCorrect="off"
         spellCheck={false}
         onChange={(event) => onSearchChange(event.target.value)}
-        placeholder="Search items and tags..."
+        placeholder={t("items.searchItemsTags")}
         className="border-input bg-background text-foreground focus:ring-ring rounded-md border px-3 py-2 text-sm outline-hidden focus:ring-2 focus:ring-inset"
       />
 

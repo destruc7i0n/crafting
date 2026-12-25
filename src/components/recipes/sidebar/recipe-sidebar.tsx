@@ -15,8 +15,10 @@ import {
 import { Disclosure } from "@/components/disclosure/disclosure";
 import { ResourceIcon } from "@/components/item/resource-icon";
 import { Popover } from "@/components/popover/popover";
+import { BatchPreviewDownloadButton } from "@/components/preview/batch-preview-export";
 import { Tooltip } from "@/components/tooltip/tooltip";
 import { MinecraftVersion } from "@/data/types";
+import { useI18n } from "@/hooks/use-i18n";
 import { useResolvedRecipeNames } from "@/hooks/use-resolved-recipe-names";
 import { useSlotContext } from "@/hooks/use-slot-context";
 import { trackRecipeAction, trackRecipeExport } from "@/lib/analytics";
@@ -316,6 +318,7 @@ const ExpandedRecipeRow = ({
 };
 
 export const RecipeSidebar = memo(({ collapsed = false, mobile = false }: RecipeSidebarProps) => {
+  const { t } = useI18n();
   const recipes = useRecipeStore((state) => state.recipes);
   const selectedRecipeId = useRecipeStore(selectSelectedRecipeId);
 
@@ -366,6 +369,13 @@ export const RecipeSidebar = memo(({ collapsed = false, mobile = false }: Recipe
     () => buildSidebarPackState(minecraftVersion, invalidRecipesById.size),
     [minecraftVersion, invalidRecipesById],
   );
+  const downloadPackLabel = isBedrock
+    ? t("action.downloadBehaviorPack")
+    : t("action.downloadDatapack");
+  const downloadPackBlockedTitle = t("sidebar.fixRecipes");
+  const invalidRecipeCountLabel = t("sidebar.invalidRecipes", {
+    count: invalidRecipesById.size,
+  });
 
   const recipesById = useMemo(
     () => new Map(recipes.map((recipe) => [recipe.id, recipe] as const)),
@@ -409,7 +419,7 @@ export const RecipeSidebar = memo(({ collapsed = false, mobile = false }: Recipe
   };
 
   const handleDeleteRecipe = (id: string, event?: { shiftKey: boolean }) => {
-    if (!confirmAction("Are you sure you want to delete this recipe?", event)) {
+    if (!confirmAction(t("sidebar.confirmDeleteRecipe"), event)) {
       return;
     }
 
@@ -485,18 +495,18 @@ export const RecipeSidebar = memo(({ collapsed = false, mobile = false }: Recipe
   };
 
   const collapsedDownloadTooltip = packState.canDownload ? (
-    <SidebarTooltipContent title={packState.readyTitle} />
+    <SidebarTooltipContent title={downloadPackLabel} />
   ) : (
     <SidebarTooltipContent
-      title={packState.blockedTitle}
-      description={packState.invalidRecipeCountLabel}
+      title={downloadPackBlockedTitle}
+      description={invalidRecipeCountLabel}
     />
   );
 
   if (collapsed) {
     return (
       <div className="relative flex h-full max-h-full min-h-0 w-full flex-col items-center gap-1 rounded-lg border py-2">
-        <Tooltip content={<SidebarTooltipContent title="Expand sidebar" />}>
+        <Tooltip content={<SidebarTooltipContent title={t("sidebar.expand")} />}>
           <button
             type="button"
             onClick={toggleRecipeSidebar}
@@ -506,7 +516,7 @@ export const RecipeSidebar = memo(({ collapsed = false, mobile = false }: Recipe
           </button>
         </Tooltip>
 
-        <Tooltip content={<SidebarTooltipContent title="New Recipe" />}>
+        <Tooltip content={<SidebarTooltipContent title={t("action.newRecipe")} />}>
           <button
             type="button"
             onClick={handleCreateRecipe}
@@ -544,6 +554,10 @@ export const RecipeSidebar = memo(({ collapsed = false, mobile = false }: Recipe
               </button>
             </span>
           </Tooltip>
+          <BatchPreviewDownloadButton
+            className="border-border hover:bg-accent active:bg-accent/80 flex h-8 w-8 cursor-pointer items-center justify-center rounded-md border transition-colors disabled:cursor-not-allowed disabled:opacity-50"
+            labelClassName="sr-only"
+          />
         </div>
       </div>
     );
@@ -558,14 +572,14 @@ export const RecipeSidebar = memo(({ collapsed = false, mobile = false }: Recipe
           className="border-border bg-background text-foreground hover:bg-accent active:bg-accent/80 flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-md border border-dashed px-3 py-2 text-sm font-medium transition-colors"
         >
           <PlusIcon size={16} />
-          New Recipe
+          {t("action.newRecipe")}
         </button>
 
         <button
           type="button"
           onClick={mobile ? handleCloseSidebar : toggleRecipeSidebar}
           className="hover:bg-accent active:bg-accent/80 flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center self-stretch rounded-md transition-colors lg:flex"
-          title={mobile ? "Close sidebar" : "Collapse sidebar"}
+          title={mobile ? t("sidebar.close") : t("sidebar.collapse")}
         >
           {mobile ? <XIcon size={16} /> : <ChevronLeftIcon size={16} />}
         </button>
@@ -586,13 +600,13 @@ export const RecipeSidebar = memo(({ collapsed = false, mobile = false }: Recipe
         ))}
       </div>
 
-      <div className="border-border mt-auto flex shrink-0 flex-col gap-2 border-t pt-3">
+      <div className="border-border mt-auto grid shrink-0 grid-cols-1 gap-2 border-t pt-3">
         <Tooltip
           content={collapsedDownloadTooltip}
           placement="top"
           disabled={packState.canDownload}
         >
-          <span className={cn(!packState.canDownload && "inline-block w-full")}>
+          <span className={cn("block min-w-0", !packState.canDownload && "w-full")}>
             <button
               type="button"
               disabled={!packState.canDownload}
@@ -603,12 +617,17 @@ export const RecipeSidebar = memo(({ collapsed = false, mobile = false }: Recipe
                   : "border-border bg-secondary text-secondary-foreground cursor-not-allowed opacity-50",
               )}
               onClick={handleDownloadPack}
+              title={downloadPackLabel}
             >
               <DownloadIcon size={16} className="shrink-0" />
-              <span>{packState.label}</span>
+              <span>{downloadPackLabel}</span>
             </button>
           </span>
         </Tooltip>
+        <BatchPreviewDownloadButton
+          className="border-border bg-secondary text-secondary-foreground hover:bg-accent active:bg-accent/80 flex min-w-0 w-full cursor-pointer items-center justify-center gap-2 rounded-md border px-3 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50"
+          labelClassName=""
+        />
       </div>
     </div>
   );

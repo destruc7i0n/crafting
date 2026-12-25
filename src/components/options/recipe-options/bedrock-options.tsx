@@ -4,6 +4,7 @@ import { PencilIcon, RotateCcwIcon } from "lucide-react";
 
 import { MinecraftVersion, RecipeType } from "@/data/types";
 import { useCurrentRecipeName } from "@/hooks/use-current-recipe-name";
+import { useI18n } from "@/hooks/use-i18n";
 import { isValidBedrockIdentifierPart } from "@/lib/minecraft-identifier";
 import { cn } from "@/lib/utils";
 import { getCommittedRecipeName, sanitizeRecipeName } from "@/recipes/naming";
@@ -17,6 +18,7 @@ import { Field, IconActionButton, InputControl, ReadonlyValueRow } from "./share
 const bedrockPriorityRecipeTypes = [RecipeType.Crafting, RecipeType.Stonecutter] as const;
 
 const NamespaceField = () => {
+  const { t } = useI18n();
   const bedrockNamespace = useSettingsStore(selectBedrockNamespace);
   const setBedrockNamespace = useSettingsStore((state) => state.setBedrockNamespace);
 
@@ -24,9 +26,9 @@ const NamespaceField = () => {
     <Field
       label={
         <span className="flex items-center gap-2">
-          <span>Namespace</span>
+          <span>{t("options.namespace")}</span>
           <span className="bg-background text-muted-foreground shrink-0 rounded-full border px-1.5 py-0.5 text-[10px] font-medium tracking-wide uppercase">
-            Global
+            {t("options.global")}
           </span>
         </span>
       }
@@ -49,6 +51,7 @@ const NamespaceField = () => {
 };
 
 const NameField = () => {
+  const { t } = useI18n();
   const recipe = useRecipeStore(selectCurrentRecipe);
   const setRecipeBedrockIdentifierMode = useRecipeStore(
     (state) => state.setRecipeBedrockIdentifierMode,
@@ -69,12 +72,12 @@ const NameField = () => {
 
   return (
     <Field
-      label="Name"
+      label={t("options.name")}
       htmlFor={isManual ? "bedrock-name" : undefined}
       error={
         showNameError ? (
           <span className="text-destructive text-[10px]">
-            Use a name only. The namespace comes from the field above.
+            {t("options.bedrockNameError")}
           </span>
         ) : undefined
       }
@@ -112,7 +115,7 @@ const NameField = () => {
 
             <IconActionButton
               attached
-              label="Use auto name"
+              label={t("options.useAutoName")}
               onClick={() => {
                 setRecipeBedrockIdentifierName("");
                 setRecipeBedrockIdentifierMode("auto");
@@ -124,11 +127,11 @@ const NameField = () => {
           </>
         ) : (
           <>
-            <ReadonlyValueRow value={bedrockName} badge="Auto" className="rounded-r-none" />
+            <ReadonlyValueRow value={bedrockName} badge={t("options.auto")} className="rounded-r-none" />
 
             <IconActionButton
               attached
-              label="Customize name"
+              label={t("options.customizeName")}
               onClick={() => {
                 setRecipeBedrockIdentifierName(bedrockName);
                 setRecipeBedrockIdentifierMode("manual");
@@ -140,19 +143,20 @@ const NameField = () => {
         )}
       </div>
       <p className="text-muted-foreground truncate text-xs" title={bedrockIdentifier}>
-        Identifier: {bedrockIdentifier}
+        {t("options.identifier")}: {bedrockIdentifier}
       </p>
     </Field>
   );
 };
 
 const PriorityField = () => {
+  const { t } = useI18n();
   const priority = useRecipeStore((state) => selectCurrentRecipe(state)?.bedrock.priority ?? 0);
   const setRecipeBedrockPriority = useRecipeStore((state) => state.setRecipeBedrockPriority);
 
   return (
     <Field
-      label="Priority"
+      label={t("options.priority")}
       htmlFor="bedrock-priority"
       tooltip="Sets the priority order of the recipe. Lower numbers represent a higher priority."
     >

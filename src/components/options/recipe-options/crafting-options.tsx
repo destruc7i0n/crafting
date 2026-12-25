@@ -1,4 +1,5 @@
 import { MinecraftVersion, RecipeType } from "@/data/types";
+import { useI18n } from "@/hooks/use-i18n";
 import { useRecipeStore } from "@/stores/recipe";
 import { selectCurrentRecipe, selectCurrentRecipeType } from "@/stores/recipe/selectors";
 import { useSettingsStore } from "@/stores/settings";
@@ -10,12 +11,13 @@ const selectCraftingShapeless = (state: ReturnType<typeof useRecipeStore.getStat
   selectCurrentRecipe(state)?.crafting.shapeless ?? false;
 
 const ShapelessField = () => {
+  const { t } = useI18n();
   const shapeless = useRecipeStore(selectCraftingShapeless);
   const setRecipeCraftingShapeless = useRecipeStore((state) => state.setRecipeCraftingShapeless);
 
   return (
     <CheckboxField
-      label="Shapeless"
+      label={t("options.shapeless")}
       checked={shapeless}
       onCheckedChange={setRecipeCraftingShapeless}
       tooltip="This will allow the items to be placed anywhere in the crafting table to get the output."
@@ -24,6 +26,7 @@ const ShapelessField = () => {
 };
 
 const TwoByTwoField = () => {
+  const { t } = useI18n();
   const twoByTwo = useRecipeStore(
     (state) => selectCurrentRecipe(state)?.crafting.twoByTwo === true,
   );
@@ -31,7 +34,7 @@ const TwoByTwoField = () => {
 
   return (
     <CheckboxField
-      label="2x2 Grid"
+      label={t("options.twoByTwo")}
       checked={twoByTwo}
       onCheckedChange={setRecipeCraftingTwoByTwo}
     />
@@ -39,6 +42,7 @@ const TwoByTwoField = () => {
 };
 
 const ExactPositionField = () => {
+  const { t } = useI18n();
   const keepWhitespace = useRecipeStore(
     (state) => selectCurrentRecipe(state)?.crafting.keepWhitespace ?? false,
   );
@@ -48,7 +52,7 @@ const ExactPositionField = () => {
 
   return (
     <CheckboxField
-      label="Exact position"
+      label={t("options.exactPosition")}
       checked={keepWhitespace}
       onCheckedChange={setRecipeCraftingKeepWhitespace}
       tooltip="If this is checked, the generator will ensure that the item is placed exactly where shown in the crafting table above. If this isn't checked, the recipe can be placed anywhere in the table, which is useful for 2x2 crafting."

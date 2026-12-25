@@ -1,51 +1,9 @@
 import { Dialog } from "@/components/dialog/dialog";
 import { ResourceIcon } from "@/components/item/resource-icon";
 import { RecipeType } from "@/data/types";
+import { useI18n } from "@/hooks/use-i18n";
 import { useIsTouchDevice } from "@/hooks/use-is-touch-device";
 import { getRecipeTypeIconItemId } from "@/recipes/definitions";
-
-const DESKTOP_STEPS = [
-  {
-    title: "Drag from Items & Tags",
-    body: "Drag items or tags from Items & Tags into the preview.",
-  },
-  {
-    title: "Double-click to place",
-    body: "Double-click an item to place it in the first valid empty slot.",
-  },
-  {
-    title: "Drag out to clear",
-    body: "Drag a placed item out of the preview to remove it.",
-  },
-] as const;
-
-const DESKTOP_NOTES = [
-  "Create multiple recipes and export as a datapack or behavior pack.",
-  "Use the tabs above the preview to switch recipe type.",
-  "Click the result count badge to change the stack size.",
-  "Java item components and custom enchantments are not currently supported.",
-] as const;
-
-const MOBILE_NOTES = [
-  "Tap the result count badge to change the stack size.",
-  "Use the tabs above the preview to switch recipe type.",
-  "Java item components and custom enchantments are not currently supported.",
-] as const;
-
-const TOUCH_STEPS = [
-  {
-    title: "Browse items",
-    body: "Use the Items & Tags tray at the bottom to browse and search items.",
-  },
-  {
-    title: "Tap to place",
-    body: "Tap an item or tag, then tap a slot. Use the actions menu to deselect the item or remove it from the slot.",
-  },
-  {
-    title: "Recipe list",
-    body: "Use the top button to switch between recipes and export as a datapack or behavior pack.",
-  },
-] as const;
 
 type HelpDialogProps = {
   open: boolean;
@@ -53,8 +11,26 @@ type HelpDialogProps = {
 };
 
 export const HelpDialog = ({ open, onClose }: HelpDialogProps) => {
+  const { t } = useI18n();
   const isTouchDevice = useIsTouchDevice();
-  const deviceSteps = isTouchDevice ? TOUCH_STEPS : DESKTOP_STEPS;
+  const desktopSteps = [
+    { title: t("help.dragTitle"), body: t("help.dragBody") },
+    { title: t("help.doubleClickTitle"), body: t("help.doubleClickBody") },
+    { title: t("help.dragOutTitle"), body: t("help.dragOutBody") },
+  ];
+  const touchSteps = [
+    { title: t("help.browseTitle"), body: t("help.browseBody") },
+    { title: t("help.tapPlaceTitle"), body: t("help.tapPlaceBody") },
+    { title: t("help.recipeListTitle"), body: t("help.recipeListBody") },
+  ];
+  const deviceSteps = isTouchDevice ? touchSteps : desktopSteps;
+  const desktopNotes = [
+    t("help.noteMultiple"),
+    t("help.noteTabs"),
+    t("help.noteCount"),
+    t("help.noteUnsupported"),
+  ];
+  const mobileNotes = [t("help.noteTouchCount"), t("help.noteTabs"), t("help.noteUnsupported")];
 
   return (
     <Dialog
@@ -73,7 +49,7 @@ export const HelpDialog = ({ open, onClose }: HelpDialogProps) => {
         >
           <ResourceIcon
             itemId={getRecipeTypeIconItemId(RecipeType.Crafting)}
-            alt="Crafting table"
+            alt={t("app.crafting")}
             className={
               isTouchDevice
                 ? "h-7 w-7 [image-rendering:crisp-edges] [image-rendering:pixelated]"
@@ -83,8 +59,8 @@ export const HelpDialog = ({ open, onClose }: HelpDialogProps) => {
           />
         </div>
       }
-      title="Crafting Generator"
-      description="Crafting recipe generator for Minecraft Java Edition and Bedrock Edition"
+      title={t("app.title")}
+      description={t("app.description")}
       titleClassName={isTouchDevice ? undefined : "text-2xl leading-tight"}
       descriptionClassName={isTouchDevice ? "max-w-[16rem] text-sm leading-6" : "text-sm leading-6"}
       bodyClassName={isTouchDevice ? "py-4" : "py-5"}
@@ -102,7 +78,7 @@ export const HelpDialog = ({ open, onClose }: HelpDialogProps) => {
             </ul>
 
             <ul className="text-muted-foreground border-border/70 list-disc space-y-2 border-t pt-4 pl-5 text-sm leading-6">
-              {MOBILE_NOTES.map((note) => (
+              {mobileNotes.map((note) => (
                 <li key={note}>{note}</li>
               ))}
             </ul>
@@ -122,7 +98,7 @@ export const HelpDialog = ({ open, onClose }: HelpDialogProps) => {
             </ul>
 
             <ul className="text-muted-foreground border-border/70 grid list-disc grid-cols-2 gap-x-8 gap-y-2 border-t pt-4 pl-5 text-sm leading-6">
-              {DESKTOP_NOTES.map((note) => (
+              {desktopNotes.map((note) => (
                 <li key={note}>{note}</li>
               ))}
             </ul>

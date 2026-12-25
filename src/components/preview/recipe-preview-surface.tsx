@@ -1,6 +1,7 @@
 import { useEffect, useState, type KeyboardEvent, type ReactNode } from "react";
 
 import { cn } from "@/lib/utils";
+import { useI18n } from "@/hooks/use-i18n";
 import { SLOTS, type RecipeSlot } from "@/recipes/slots";
 
 import { Slot, SLOT_SIZE } from "../slot/slot";
@@ -76,6 +77,7 @@ export function CraftingPreviewSurface<TSlotValue>({
 }: PreviewSurfaceProps<TSlotValue> & {
   twoByTwo: boolean;
 }) {
+  const { t } = useI18n();
   const visibleSlots = twoByTwo ? twoByTwoCraftingSlots : threeByThreeCraftingSlots;
   const columns = twoByTwo ? 2 : 3;
 
@@ -84,9 +86,10 @@ export function CraftingPreviewSurface<TSlotValue>({
       align="center"
       preferredWidth={twoByTwo ? 316 : 352}
       minWidth={twoByTwo ? 236 : 256}
+      preferredHeight={twoByTwo ? 136 : 172}
     >
       <div>
-        <MinecraftUiLabel>Crafting</MinecraftUiLabel>
+        <MinecraftUiLabel>{t("recipeType.crafting")}</MinecraftUiLabel>
 
         <div className="mt-1.5 flex items-center">
           <div
@@ -128,10 +131,11 @@ export function FurnacePreviewSurface<TSlotValue>({
 }: PreviewSurfaceProps<TSlotValue> & {
   fuelDisabled: boolean;
 }) {
+  const { t } = useI18n();
   return (
-    <PreviewSurfaceFrame align="center" preferredWidth={352} minWidth={220}>
+    <PreviewSurfaceFrame align="center" preferredWidth={352} minWidth={220} preferredHeight={172}>
       <div>
-        <MinecraftUiLabel center>Furnace</MinecraftUiLabel>
+        <MinecraftUiLabel center>{t("preview.furnace")}</MinecraftUiLabel>
 
         <div className="mt-1.5 ml-8 flex items-center">
           <div className="flex shrink-0 flex-col items-center gap-1">
@@ -175,6 +179,7 @@ export function StonecutterPreviewSurface<TSlotValue>({
   slots,
   renderSlot,
 }: PreviewSurfaceProps<TSlotValue>) {
+  const { t } = useI18n();
   const selectedOutput = slots[SLOTS.stonecutter.result];
   const [isListOutputSelected, setIsListOutputSelected] = useState(false);
 
@@ -196,9 +201,9 @@ export function StonecutterPreviewSurface<TSlotValue>({
   };
 
   return (
-    <PreviewSurfaceFrame align="start" preferredWidth={352} minWidth={336}>
+    <PreviewSurfaceFrame align="start" preferredWidth={352} minWidth={336} preferredHeight={172}>
       <div className="relative" style={{ height: 132, width: 312 }}>
-        <MinecraftUiLabel>Stonecutter</MinecraftUiLabel>
+        <MinecraftUiLabel>{t("preview.stonecutter")}</MinecraftUiLabel>
 
         <div className="absolute" style={{ height: 112, left: 86, top: 20, width: 162 }}>
           <StonecutterSelectionUi />
@@ -247,15 +252,16 @@ export function SmithingPreviewSurface<TSlotValue>({
   slots,
   renderSlot,
 }: PreviewSurfaceProps<TSlotValue>) {
+  const { t } = useI18n();
   return (
-    <PreviewSurfaceFrame align="start" preferredWidth={352} minWidth={242}>
+    <PreviewSurfaceFrame align="start" preferredWidth={352} minWidth={242} preferredHeight={172}>
       <div className="relative" style={{ height: 122, width: 218 }}>
         <div className="absolute" style={{ height: 62, left: 2, top: 6, width: 60 }}>
           <SmithingHammer />
         </div>
 
         <div className="absolute" style={{ left: 76, top: 16 }}>
-          <MinecraftUiLabel>Upgrade Gear</MinecraftUiLabel>
+          <MinecraftUiLabel>{t("preview.upgradeGear")}</MinecraftUiLabel>
         </div>
 
         <div className="absolute" style={{ left: 2, top: 86 }}>
@@ -289,7 +295,7 @@ export function BrewingPreviewSurface<TSlotValue>({
   const brewingSlotOptions = { transparent: true };
 
   return (
-    <PreviewSurfaceFrame align="start" preferredWidth={352} minWidth={252}>
+    <PreviewSurfaceFrame align="start" preferredWidth={352} minWidth={252} preferredHeight={172}>
       <div className="relative" style={{ height: 152, width: 228 }}>
         <div className="pointer-events-none absolute" style={{ left: 20, top: 24 }}>
           <BrewingFuelSlotUi />
@@ -349,22 +355,25 @@ function PreviewSurfaceFrame({
   align,
   preferredWidth,
   minWidth,
+  preferredHeight,
 }: {
   children: ReactNode;
   align: PreviewFrameAlign;
   preferredWidth: number;
   minWidth: number;
+  preferredHeight: number;
 }) {
   return (
     <div
       className={cn(
         styles.frame,
-        "relative mx-auto box-border flex max-w-full overflow-visible px-3 pt-2 pb-3 select-none",
+        "relative mx-auto box-border flex flex-none overflow-visible px-3 pt-2 pb-3 select-none",
         align === "center" ? "justify-center" : "justify-start",
       )}
       style={{
         minWidth,
         width: preferredWidth,
+        height: preferredHeight,
       }}
     >
       <div className="relative z-1 shrink-0">{children}</div>

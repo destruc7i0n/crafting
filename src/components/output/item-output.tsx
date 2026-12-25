@@ -10,6 +10,7 @@ import {
 
 import { Tooltip } from "@/components/tooltip/tooltip";
 import { MinecraftVersion } from "@/data/types";
+import { useI18n } from "@/hooks/use-i18n";
 import { useCurrentRecipeName } from "@/hooks/use-current-recipe-name";
 import { useSlotContext } from "@/hooks/use-slot-context";
 import { trackCopyRecipeJson, trackRecipeExport } from "@/lib/analytics";
@@ -27,6 +28,7 @@ import { JsonOutput } from "./json-output";
 import "./prism-github.css";
 
 export const ItemOutput = () => {
+  const { t } = useI18n();
   const [copied, setCopied] = useState(false);
   const [collapsed, setCollapsed] = useState(true);
   const copyTimeoutRef = useRef<number | null>(null);
@@ -65,10 +67,10 @@ export const ItemOutput = () => {
     } catch (error) {
       return {
         recipe: {},
-        error: error instanceof Error ? error.message : "Failed to generate recipe",
+        error: error instanceof Error ? error.message : t("output.failedGenerate"),
       };
     }
-  }, [recipeState, minecraftVersion, naming, slotContext]);
+  }, [recipeState, minecraftVersion, naming, slotContext, t]);
 
   const handleCopy = async () => {
     if (copied || !recipeState) return;
@@ -118,29 +120,29 @@ export const ItemOutput = () => {
 
   if (!recipeState) return null;
 
-  let copyTooltip = "Copy JSON";
+  let copyTooltip = t("output.copyJson");
   if (generatedResult.error) {
-    copyTooltip = "Copy unavailable";
+    copyTooltip = t("output.copyUnavailable");
   } else if (copied) {
-    copyTooltip = "Copied";
+    copyTooltip = t("action.copied");
   }
 
   return (
-    <div className="bg-card rounded-lg border lg:flex lg:min-h-0 lg:flex-col">
-      <div className="flex items-center justify-between px-4 py-2">
+    <div className="bg-card w-full min-w-0 overflow-hidden rounded-lg border lg:flex lg:min-h-0 lg:flex-col">
+      <div className="flex min-w-0 flex-wrap items-center justify-between gap-2 px-4 py-2">
         <button
           type="button"
-          className="text-muted-foreground hover:text-foreground flex cursor-pointer items-center gap-1 text-sm font-medium transition-colors"
+          className="text-muted-foreground hover:text-foreground flex min-w-0 shrink cursor-pointer items-center gap-1 text-sm font-medium transition-colors"
           onClick={() => setCollapsed((value) => !value)}
         >
           <ChevronDownIcon
             size={14}
             className={cn("transition-transform", collapsed && "-rotate-90")}
           />
-          Output
+          {t("output.title")}
         </button>
 
-        <div className="flex items-center gap-1">
+        <div className="ml-auto flex shrink-0 items-center gap-1">
           <Tooltip content={copyTooltip} placement="top">
             <button
               type="button"
@@ -153,18 +155,18 @@ export const ItemOutput = () => {
               ) : (
                 <ClipboardCopyIcon size={14} />
               )}
-              <span className="sr-only">{copied ? "Copied" : "Copy"}</span>
+              <span className="sr-only">{copied ? t("action.copied") : t("action.copy")}</span>
             </button>
           </Tooltip>
           <button
             type="button"
             onClick={handleDownload}
             disabled={!!generatedResult.error || !downloadTarget}
-            className="border-border bg-accent/30 text-foreground hover:bg-accent inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-md border px-3 text-xs font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-40"
-            title="Download JSON"
+            className="border-border bg-accent/30 text-foreground hover:bg-accent inline-flex h-8 shrink-0 cursor-pointer items-center gap-1.5 rounded-md border px-3 text-xs font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-40"
+            title={t("output.downloadJson")}
           >
             <DownloadIcon size={14} />
-            <span>Download</span>
+            <span>{t("action.download")}</span>
           </button>
         </div>
       </div>

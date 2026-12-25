@@ -4,6 +4,7 @@ import { downloadBlob } from "@/data/datapack";
 import { RecipeType } from "@/data/types";
 import { useCurrentRecipeName } from "@/hooks/use-current-recipe-name";
 import { trackPreviewScreenshot } from "@/lib/analytics";
+import { createPreviewImageBlob } from "@/lib/preview-image";
 import { getPreviewBaseName, toPreviewFileName } from "@/recipes/naming";
 import { useRecipeStore } from "@/stores/recipe";
 import { selectCurrentRecipeType } from "@/stores/recipe/selectors";
@@ -25,25 +26,7 @@ export function usePreviewImageExport(previewRef: RefObject<HTMLDivElement | nul
     }
 
     try {
-      const scale = 2;
-      const { domToBlob } = await import("modern-screenshot");
-      const blob = await domToBlob(element, {
-        backgroundColor: null,
-        fetch: {
-          bypassingCache: true,
-        },
-        filter: previewExportOptions.hideSingleItemCount
-          ? (node) => !(node instanceof HTMLElement && node.dataset.previewOutputCount === "1")
-          : undefined,
-        height: element.offsetHeight * scale,
-        style: {
-          height: `${element.offsetHeight}px`,
-          transform: `scale(${scale})`,
-          transformOrigin: "top left",
-          width: `${element.offsetWidth}px`,
-        },
-        width: element.offsetWidth * scale,
-      });
+      const blob = await createPreviewImageBlob(element, previewExportOptions.hideSingleItemCount);
 
       const previewBaseName = naming ? getPreviewBaseName(naming, minecraftVersion) : undefined;
       const fileName =

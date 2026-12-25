@@ -7,6 +7,7 @@ import {
   resolveCookingTime,
 } from "@/data/cooking";
 import { MinecraftVersion } from "@/data/types";
+import { useI18n } from "@/hooks/use-i18n";
 import { useRecipeStore } from "@/stores/recipe";
 import { selectCurrentRecipe, selectCurrentRecipeType } from "@/stores/recipe/selectors";
 import { useSettingsStore } from "@/stores/settings";
@@ -15,12 +16,13 @@ import { selectMinecraftVersion } from "@/stores/settings/selectors";
 import { Field, IconActionButton, InputControl } from "./shared";
 
 const ExperienceField = () => {
+  const { t } = useI18n();
   const experience = useRecipeStore((state) => selectCurrentRecipe(state)?.cooking.experience ?? 0);
   const setRecipeCookingExperience = useRecipeStore((state) => state.setRecipeCookingExperience);
 
   return (
     <Field
-      label="Experience"
+      label={t("options.experience")}
       htmlFor="recipe-experience"
       tooltip="Experience earned per item, given when the cooked items are collected. Small decimals add up: 0.1 is about 1 XP per 10 items. Common values: 0.1, 0.35, 0.7, 1.0."
     >
@@ -40,6 +42,7 @@ const ExperienceField = () => {
 };
 
 const CookingTimeField = ({ recipeType }: { recipeType: CookingRecipeType }) => {
+  const { t } = useI18n();
   const storedTime = useRecipeStore((state) => selectCurrentRecipe(state)?.cooking.time ?? null);
   const setRecipeCookingTime = useRecipeStore((state) => state.setRecipeCookingTime);
 
@@ -51,7 +54,7 @@ const CookingTimeField = ({ recipeType }: { recipeType: CookingRecipeType }) => 
 
   return (
     <Field
-      label="Cooking time"
+      label={t("options.cookingTime")}
       htmlFor="recipe-cooking-time"
       tooltip={
         speed === 2

@@ -2,6 +2,7 @@ import { PencilIcon, RotateCcwIcon } from "lucide-react";
 
 import { MinecraftVersion, RecipeType } from "@/data/types";
 import { useCurrentRecipeName } from "@/hooks/use-current-recipe-name";
+import { useI18n } from "@/hooks/use-i18n";
 import { cn } from "@/lib/utils";
 import { getCommittedRecipeName, toJavaRecipeFileName } from "@/recipes/naming";
 import { useRecipeStore } from "@/stores/recipe";
@@ -13,6 +14,7 @@ import { supportsSmithingTrimPattern } from "@/versioning";
 import { Field, IconActionButton, InputControl, ReadonlyValueRow } from "./shared";
 
 const FileNameField = () => {
+  const { t } = useI18n();
   const recipe = useRecipeStore(selectCurrentRecipe);
   const setRecipeNameMode = useRecipeStore((state) => state.setRecipeNameMode);
   const setRecipeName = useRecipeStore((state) => state.setRecipeName);
@@ -26,7 +28,7 @@ const FileNameField = () => {
   const resolvedJavaName = naming.resolvedJavaName ?? naming.autoName;
 
   return (
-    <Field label="File name">
+    <Field label={t("options.fileName")}>
       <div className="flex min-w-0 items-stretch">
         {isManual ? (
           <div
@@ -54,9 +56,9 @@ const FileNameField = () => {
             value={
               naming.resolvedJavaName
                 ? toJavaRecipeFileName(naming.resolvedJavaName)
-                : "Missing file name"
+                : t("options.missingFileName")
             }
-            badge="Auto"
+            badge={t("options.auto")}
             className="rounded-r-none"
           />
         )}
@@ -64,7 +66,7 @@ const FileNameField = () => {
         {isManual ? (
           <IconActionButton
             attached
-            label="Use auto file name"
+            label={t("options.useAutoFileName")}
             onClick={() => {
               setRecipeName("");
               setRecipeNameMode("auto");
@@ -75,7 +77,7 @@ const FileNameField = () => {
         ) : (
           <IconActionButton
             attached
-            label="Customize file name"
+            label={t("options.customizeFileName")}
             onClick={() => {
               setRecipeName(resolvedJavaName);
               setRecipeNameMode("manual");
@@ -90,6 +92,7 @@ const FileNameField = () => {
 };
 
 const SmithingTrimPatternField = () => {
+  const { t } = useI18n();
   const smithingTrimPattern = useRecipeStore(
     (state) => selectCurrentRecipe(state)?.smithing.trimPattern ?? "",
   );
@@ -99,7 +102,7 @@ const SmithingTrimPatternField = () => {
 
   return (
     <Field
-      label="Pattern"
+      label={t("options.pattern")}
       htmlFor="recipe-pattern"
       tooltip="The trim pattern to apply to the base item, such as minecraft:silence."
     >

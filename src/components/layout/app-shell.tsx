@@ -10,6 +10,7 @@ type AppShellProps = {
   title: string;
   children: ReactNode;
   navLink?: ReactNode;
+  headerActions?: ReactNode;
   showHelp?: boolean;
   versionSelector?: ReactNode;
   footer?: ReactNode;
@@ -22,6 +23,7 @@ export function AppShell({
   title,
   children,
   navLink,
+  headerActions,
   showHelp = true,
   versionSelector,
   footer = <Footer />,
@@ -56,6 +58,7 @@ export function AppShell({
       <Header
         title={title}
         navLink={navLink}
+        headerActions={headerActions}
         showHelp={showHelp}
         versionSelector={versionSelector}
         onHelpClick={() => setHelpOpen(true)}

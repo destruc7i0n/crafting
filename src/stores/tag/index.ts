@@ -14,6 +14,7 @@ export interface TagState {
 }
 
 type TagActions = {
+  replaceTags: (tags: Tag[]) => void;
   createTag: (initial?: Partial<Pick<Tag, "id" | "values">>) => boolean;
   updateTag: (uid: string, updates: Partial<Pick<Tag, "id">>) => boolean;
   removeTag: (uid: string) => void;
@@ -25,6 +26,12 @@ export const useTagStore = create<TagState & TagActions>()(
   persist(
     immer((set, get) => ({
       tags: [],
+
+      replaceTags: (tags) => {
+        set((state) => {
+          state.tags = tags;
+        });
+      },
 
       createTag: (initial) => {
         const existingTags = get().tags;
