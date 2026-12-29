@@ -106,6 +106,8 @@ type AnalyticsEventPayload<TEventName extends AnalyticsEventName> =
     Partial<AnalyticsContext> & { prefers_color_scheme: ColorScheme };
 
 type Gtag = {
+  (command: "js", date: Date): void;
+  (command: "config", id: string, options: { send_page_view: boolean }): void;
   <TEventName extends AnalyticsEventName>(
     command: "event",
     eventName: TEventName,
@@ -115,40 +117,46 @@ type Gtag = {
 
 declare global {
   interface Window {
+    dataLayer?: IArguments[];
     gtag?: Gtag;
   }
 }
 
-const getGtag = () => (typeof window === "undefined" ? undefined : window.gtag);
+const measurementId = "G-BZ61P6Z37L";
 
-let pageViewSentForThisLoad = false;
+// Local previews and branch deployments serve the same build as production.
+const analyticsEnabled =
+  import.meta.env.PROD &&
+  typeof window !== "undefined" &&
+  window.location.origin === "https://crafting.thedestruc7i0n.ca";
+
+let initialized = false;
 let analyticsContext: Partial<AnalyticsContext> & { prefers_color_scheme: ColorScheme } = {
-  prefers_color_scheme: getPreferredColorScheme(),
+  prefers_color_scheme:
+    analyticsEnabled && window.matchMedia("(prefers-color-scheme: dark)").matches
+      ? "dark"
+      : "light",
 };
 
 const sendEvent = <TEventName extends AnalyticsEventName>(
   eventName: TEventName,
   properties: AnalyticsEventProperties[TEventName],
 ) => {
-  getGtag()?.("event", eventName, {
+  if (!analyticsEnabled) return;
+
+  window.gtag?.("event", eventName, {
     ...analyticsContext,
     ...properties,
   } as AnalyticsEventPayload<TEventName>);
 };
 
 export function trackAnalyticsContext(context: Partial<AnalyticsContext>) {
+  if (!analyticsEnabled) return;
+
   analyticsContext = {
     ...analyticsContext,
     ...context,
   };
-}
-
-function getPreferredColorScheme(): ColorScheme {
-  if (typeof window === "undefined") {
-    return "light";
-  }
-
-  return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
 }
 
 export function trackMinecraftVersionChange(properties: ChangeMinecraftVersionProperties) {
@@ -163,13 +171,22 @@ export function trackThemeChange(properties: ChangeThemeProperties) {
   sendEvent("change_theme", properties);
 }
 
-export function trackInitialPageView() {
-  const gtag = getGtag();
-  if (!gtag || pageViewSentForThisLoad || typeof window === "undefined") {
-    return;
-  }
+export function initializeAnalytics() {
+  if (!analyticsEnabled || initialized) return;
+  initialized = true;
 
-  pageViewSentForThisLoad = true;
+  const dataLayer = (window.dataLayer ??= []);
+  window.gtag ??= function () {
+    dataLayer.push(arguments);
+  };
+  window.gtag("js", new Date());
+  window.gtag("config", measurementId, { send_page_view: false });
+
+  const script = document.createElement("script");
+  script.async = true;
+  script.src = `https://www.googletagmanager.com/gtag/js?id=${measurementId}`;
+  document.head.append(script);
+
   sendEvent("page_view", {
     page_location: window.location.href,
     page_referrer: document.referrer,
@@ -223,7 +240,7 @@ export function trackRecipeStartedIfNeeded({
   minecraftVersion,
   inputMethod,
 }: RecipeStartedCheck) {
-  if (!afterRecipe) {
+  if (!analyticsEnabled || !afterRecipe) {
     return;
   }
 

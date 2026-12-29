@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useState } from "react";
+import { memo, useLayoutEffect, useRef, useState } from "react";
 
 import { useVirtualizer } from "@tanstack/react-virtual";
 
@@ -13,6 +13,7 @@ import { Slot } from "../../slot/slot";
 import { InventoryGridContainer } from "../inventory-grid-container";
 import { AddItemForm } from "./add-item-form";
 import { CustomItemEditor } from "./custom-item-editor";
+import { useItemTexturePreload } from "./use-item-texture-preload";
 
 const SLOT_SIZE = 36;
 const itemGridOverscanRows = (isTouchDevice: boolean) => (isTouchDevice ? 2 : 3);
@@ -31,6 +32,29 @@ interface ItemsSectionProps {
   showAddItemForm: boolean;
   onCloseAddItemForm: () => void;
 }
+
+const InventoryRow = memo(function InventoryRow({
+  items,
+  itemsPerRow,
+  index,
+  top,
+}: {
+  items: ItemType[];
+  itemsPerRow: number;
+  index: number;
+  top: number;
+}) {
+  const start = index * itemsPerRow;
+  return (
+    <div className="absolute left-0 flex w-full" style={{ top, height: SLOT_SIZE }}>
+      {items.slice(start, start + itemsPerRow).map((item) => (
+        <Slot key={identifierUniqueKey(item.id)}>
+          <Item item={item} />
+        </Slot>
+      ))}
+    </div>
+  );
+});
 
 const VirtualizedItemGrid = ({ items }: { items: ItemType[] }) => {
   const scrollRef = useRef<HTMLDivElement>(null);
@@ -65,27 +89,27 @@ const VirtualizedItemGrid = ({ items }: { items: ItemType[] }) => {
     overscan: itemGridOverscanRows(isTouchDevice),
   });
 
+  const rows = virtualizer.getVirtualItems();
+  useItemTexturePreload({
+    items,
+    itemsPerRow,
+    rows,
+    direction: virtualizer.scrollDirection,
+    isTouchDevice,
+  });
+
   return (
     <InventoryGridContainer ref={scrollRef}>
       <div className="relative w-full" style={{ height: virtualizer.getTotalSize() }}>
-        {virtualizer.getVirtualItems().map((virtualRow) => {
-          const startIndex = virtualRow.index * itemsPerRow;
-          const rowItems = items.slice(startIndex, startIndex + itemsPerRow);
-
-          return (
-            <div
-              key={virtualRow.index}
-              className="absolute left-0 flex w-full"
-              style={{ top: virtualRow.start, height: virtualRow.size }}
-            >
-              {rowItems.map((item) => (
-                <Slot key={identifierUniqueKey(item.id)}>
-                  <Item item={item} />
-                </Slot>
-              ))}
-            </div>
-          );
-        })}
+        {rows.map((row) => (
+          <InventoryRow
+            key={row.index}
+            items={items}
+            itemsPerRow={itemsPerRow}
+            index={row.index}
+            top={row.start}
+          />
+        ))}
       </div>
     </InventoryGridContainer>
   );
